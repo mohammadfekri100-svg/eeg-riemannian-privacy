@@ -92,3 +92,5 @@ After running `D01` (P02 `alpha/eps` sweep + P03 eigenspectrum), pivot to **Feat
   - **Adaptive Attackers:** `Cov-LDA`, `MLP (256)`, `1-NN` (on PCA-256), and oracle-linked `Cov-LDA Fusion-10`.
   - **Baseline:** `MatchedIsoTime` (time-domain isotropic Gaussian noise matched to equal relative tangent distortion).
 - **Explicit Caveats:** EA matrices and clipping radius $R$ are fit on data (conditional guarantee); fixed trial split (`seed=42`), with multi-seed runs (`42, 123, 456`) varying noise and classifier initialization.
+
+- **Paper #2 Execution Roadmap (Theory, Tables, Figures, Controls):** `docs/PAPER2_ROADMAP.md`
