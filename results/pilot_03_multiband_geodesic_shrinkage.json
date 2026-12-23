@@ -1,0 +1,30 @@
+{
+  "meta": {
+    "experiment": "pilot_03_multiband_geodesic_shrinkage",
+    "source_cache": "/content/drive/MyDrive/runlevel_cache.npz",
+    "split_seed": 42,
+    "fb_cov_pca_dim": 256,
+    "peak_ram_gb": 7.27,
+    "total_sec": 635.0
+  },
+  "status": "completed",
+  "verdict": "No-Go: 7-band FFT geodesic shrinkage destroys MI (49.91%) due to narrow-band rank deficiency (rank < 64) while leaving FB-Cov256 saturated (97.73%).",
+  "rows": [
+    {
+      "method": "EA+MBGeoShrink-k4-a1.0",
+      "k": 4,
+      "alpha": 1.0,
+      "mi_logcov_lda": 49.91,
+      "id_cov_lda": 64.31,
+      "id_fbcov_pca256_lda": 97.73
+    },
+    {
+      "method": "EA+MBGeoShrink-k16-a1.0",
+      "k": 16,
+      "alpha": 1.0,
+      "mi_logcov_lda": 55.02,
+      "id_cov_lda": 94.63,
+      "id_fbcov_pca256_lda": 98.48
+    }
+  ]
+}

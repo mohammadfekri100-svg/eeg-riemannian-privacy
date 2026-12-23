@@ -12,7 +12,7 @@
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | P01 | scripts/pilot_01_tangent_subspace_removal.py | Colab CPU | results/pilot_01_tangent_subspace_removal.json | Raw vs EA vs TanProj (pca_dim=256, r=16..96, Plain & MIprot) | Done (No-Go) |
 | P02 | scripts/pilot_02_geodesic_shrinkage.py | Colab CPU | results/pilot_02_geodesic_shrinkage.json | EA + retain task subspace k in {0,4,16} + shrink d-k (alpha=0.5..1.0); FB-Cov PCA-256 | Done (Partial Go: Cov=27.92%, FB-Cov=99.81%) |
-| P03 | scripts/pilot_03_multiband_geodesic_shrinkage.py | Colab CPU | results/pilot_03_multiband_geodesic_shrinkage.json | Per-band SPD geodesic shrinkage + time-domain reconstruction | Planned |
+| P03 | scripts/pilot_03_multiband_geodesic_shrinkage.py | Colab CPU | results/pilot_03_multiband_geodesic_shrinkage.json | 7-band FFT per-band geodesic shrinkage (k=4,16, a=1.0) | Done (No-Go: MI=49.9%, FB-Cov=97.7%) |
 
 ## 3. Standard JSON Schema
 Top-level keys: meta, status (running | completed | partial_runtime_disconnect), verdict (optional), rows.

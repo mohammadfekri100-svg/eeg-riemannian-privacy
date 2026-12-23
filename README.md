@@ -55,5 +55,13 @@ This repository is strictly distinct from our prior empirical audit (`eg-brainpr
 2. **Why `FB-Cov-LDA` Stays Saturated (~100%):** A single broadband spatial mixing matrix $M_i \in \mathbb{R}^{C 	imes C}$ aligns only the *sum* of sub-band covariances ($\sum_b C_i^{(b)}$), leaving per-band spatial covariances ($C_i^{(b)}$) distinct across subjects.
 3. **Numerical Residual at `k=0, alpha=1.0`:** Because `eps=1e-4` regularization is added before whitening, a tiny $O(10^{-4})$ residual proportional to the original covariance survives. With zero task variance (`k=0`), LDA amplifies that residual (`92.55%`); once $O(1)$ task variance is retained (`k=4`), the true broadband suppression (`27.92%`) emerges.
 
-### Next Step: Pilot 03 — Multi-Band Task-Preserving Geodesic Shrinkage
-Decompose the signal into sub-bands, apply geodesic shrinkage independently on each sub-band SPD manifold, and reconstruct $	ilde{X} = \sum_b 	ilde{X}^{(b)}$ to suppress **both** `Cov-LDA` and `FB-Cov-LDA` simultaneously.
+### Pilot 03 — Multi-Band FFT Geodesic Shrinkage (`No-Go`)
+- **Script:** `scripts/pilot_03_multiband_geodesic_shrinkage.py` (streamed BLAS execution, `PeakRAM 7.27GB`)
+- **Results:** `results/pilot_03_multiband_geodesic_shrinkage.json`
+
+| Method | MI (Log-Cov LDA) | Cov-LDA (ID) | FB-Cov256 (ID) |
+| :--- | :---: | :---: | :---: |
+| `EA+MBGeoShrink-k4-a1.0` | 49.91% | 64.31% | 97.73% |
+| `EA+MBGeoShrink-k16-a1.0` | 55.02% | 94.63% | 98.48% |
+
+**Diagnosis:** Narrow-band 64-channel covariances on 4s epochs are rank-deficient (`rank < 64`), so per-band whitening amplifies nullspace artifacts and collapses MI to chance (`49.91%`), while `7 x k` retained directions plus FFT/Butterworth mismatch keep `FB-Cov256` at `97.73%`.
