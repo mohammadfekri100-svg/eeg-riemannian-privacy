@@ -35,7 +35,25 @@ This repository is strictly distinct from our prior empirical audit (`eg-brainpr
 
 **Takeaway:** Removing `r <= 96` identity directions from a `d = 2080` tangent space on `Raw` leaves >1980 dimensions intact (`Cov-LDA` and `FB-Cov-LDA` stay at `100%`) while hurting MI (`61.34% -> ~54–57%`).
 
-### Next Step: Pilot 02 — Task-Preserving Geodesic Shrinkage
-Invert the mechanism: start from aligned covariances (`EA`), retain a compact task-informative subspace (`k`), and shrink the complementary subspace (`d - k`) toward the Fréchet mean across frequency bands to trace the true Privacy–Utility curve.
+### Pilot 02 — Task-Preserving Geodesic Shrinkage on EA (`Partial Go`)
+- **Script:** `scripts/pilot_02_geodesic_shrinkage.py`
+- **Results:** `results/pilot_02_geodesic_shrinkage.json`
+- **Setup:** `runlevel_cache.npz` (`tr=2769`, `te=1583`, `106` subjects, `split_seed=42`, `FB-Cov-LDA` with `PCA-256`).
 
-- `docs/EXPERIMENT_REGISTRY.md` — Master log of scripts, notebooks, data contracts, and output schemas.
+| Method | MI (Log-Cov LDA) | Cov-LDA (ID) | FB-Cov256 (ID) |
+| :--- | :---: | :---: | :---: |
+| **EA (Baseline)** | 66.84% | 96.65% | 99.87% |
+| `EA+GeoShrink-k0-a0.5..0.95` | 66.84% -> 66.71% | 96.65% -> 96.53% | 100.00% -> 99.75% |
+| `EA+GeoShrink-k0-a1.0` *(eps residual)* | 57.17% | 92.55% | 99.62% |
+| `EA+GeoShrink-k4-a0.5..0.95` | 67.02% -> 61.72% | 96.84% -> 97.85% | 100.00% -> 99.81% |
+| **`EA+GeoShrink-k4-a1.0`** | **60.20%** | **27.92%** | **99.81%** |
+| `EA+GeoShrink-k16-a0.5..0.95` | 67.40% -> 63.61% | 96.78% -> 96.78% | 100.00% |
+| **`EA+GeoShrink-k16-a1.0`** | **64.43%** | **49.65%** | **100.00%** |
+
+**Key Findings & Analysis:**
+1. **Broadband Leakage Broken:** At `k=4, alpha=1.0`, `Cov-LDA` drops by **~69 percentage points** (`96.65% -> 27.92%`) while `MI` stays at `60.20%`. At `k=16, alpha=1.0`, `MI` remains near baseline (`64.43%`) with `Cov-LDA` cut roughly in half (`49.65%`).
+2. **Why `FB-Cov-LDA` Stays Saturated (~100%):** A single broadband spatial mixing matrix $M_i \in \mathbb{R}^{C 	imes C}$ aligns only the *sum* of sub-band covariances ($\sum_b C_i^{(b)}$), leaving per-band spatial covariances ($C_i^{(b)}$) distinct across subjects.
+3. **Numerical Residual at `k=0, alpha=1.0`:** Because `eps=1e-4` regularization is added before whitening, a tiny $O(10^{-4})$ residual proportional to the original covariance survives. With zero task variance (`k=0`), LDA amplifies that residual (`92.55%`); once $O(1)$ task variance is retained (`k=4`), the true broadband suppression (`27.92%`) emerges.
+
+### Next Step: Pilot 03 — Multi-Band Task-Preserving Geodesic Shrinkage
+Decompose the signal into sub-bands, apply geodesic shrinkage independently on each sub-band SPD manifold, and reconstruct $	ilde{X} = \sum_b 	ilde{X}^{(b)}$ to suppress **both** `Cov-LDA` and `FB-Cov-LDA` simultaneously.

@@ -1,0 +1,119 @@
+{
+  "meta": {
+    "experiment": "pilot_02_geodesic_shrinkage",
+    "source_cache": "/content/drive/MyDrive/runlevel_cache.npz",
+    "split_seed": 42,
+    "fb_cov_pca_dim": 256,
+    "n_train": 2769,
+    "n_test": 1583,
+    "n_subjects": 106
+  },
+  "status": "completed",
+  "verdict": "Partial Go: breaks broadband Cov-LDA (96.65% -> 27.92%) while preserving MI (60.20%), but FB-Cov-LDA remains ~100% due to sub-band leakage.",
+  "rows": [
+    {
+      "method": "EA",
+      "k": -1,
+      "alpha": 0.0,
+      "mi_logcov_lda": 66.84,
+      "id_cov_lda": 96.65,
+      "id_fbcov_pca256_lda": 99.87
+    },
+    {
+      "method": "EA+GeoShrink-k0-a0.5",
+      "k": 0,
+      "alpha": 0.5,
+      "mi_logcov_lda": 66.84,
+      "id_cov_lda": 96.65,
+      "id_fbcov_pca256_lda": 100.0
+    },
+    {
+      "method": "EA+GeoShrink-k0-a0.8",
+      "k": 0,
+      "alpha": 0.8,
+      "mi_logcov_lda": 66.77,
+      "id_cov_lda": 96.65,
+      "id_fbcov_pca256_lda": 99.94
+    },
+    {
+      "method": "EA+GeoShrink-k0-a0.95",
+      "k": 0,
+      "alpha": 0.95,
+      "mi_logcov_lda": 66.71,
+      "id_cov_lda": 96.53,
+      "id_fbcov_pca256_lda": 99.75
+    },
+    {
+      "method": "EA+GeoShrink-k0-a1.0",
+      "k": 0,
+      "alpha": 1.0,
+      "mi_logcov_lda": 57.17,
+      "id_cov_lda": 92.55,
+      "id_fbcov_pca256_lda": 99.62
+    },
+    {
+      "method": "EA+GeoShrink-k4-a0.5",
+      "k": 4,
+      "alpha": 0.5,
+      "mi_logcov_lda": 67.02,
+      "id_cov_lda": 96.84,
+      "id_fbcov_pca256_lda": 100.0
+    },
+    {
+      "method": "EA+GeoShrink-k4-a0.8",
+      "k": 4,
+      "alpha": 0.8,
+      "mi_logcov_lda": 63.93,
+      "id_cov_lda": 97.22,
+      "id_fbcov_pca256_lda": 100.0
+    },
+    {
+      "method": "EA+GeoShrink-k4-a0.95",
+      "k": 4,
+      "alpha": 0.95,
+      "mi_logcov_lda": 61.72,
+      "id_cov_lda": 97.85,
+      "id_fbcov_pca256_lda": 99.81
+    },
+    {
+      "method": "EA+GeoShrink-k4-a1.0",
+      "k": 4,
+      "alpha": 1.0,
+      "mi_logcov_lda": 60.2,
+      "id_cov_lda": 27.92,
+      "id_fbcov_pca256_lda": 99.81
+    },
+    {
+      "method": "EA+GeoShrink-k16-a0.5",
+      "k": 16,
+      "alpha": 0.5,
+      "mi_logcov_lda": 67.4,
+      "id_cov_lda": 96.78,
+      "id_fbcov_pca256_lda": 100.0
+    },
+    {
+      "method": "EA+GeoShrink-k16-a0.8",
+      "k": 16,
+      "alpha": 0.8,
+      "mi_logcov_lda": 63.49,
+      "id_cov_lda": 97.22,
+      "id_fbcov_pca256_lda": 100.0
+    },
+    {
+      "method": "EA+GeoShrink-k16-a0.95",
+      "k": 16,
+      "alpha": 0.95,
+      "mi_logcov_lda": 63.61,
+      "id_cov_lda": 96.78,
+      "id_fbcov_pca256_lda": 100.0
+    },
+    {
+      "method": "EA+GeoShrink-k16-a1.0",
+      "k": 16,
+      "alpha": 1.0,
+      "mi_logcov_lda": 64.43,
+      "id_cov_lda": 49.65,
+      "id_fbcov_pca256_lda": 100.0
+    }
+  ]
+}
