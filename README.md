@@ -52,7 +52,7 @@ This repository is strictly distinct from our prior empirical audit (`eg-brainpr
 
 **Key Findings & Analysis:**
 1. **Broadband Leakage Broken:** At `k=4, alpha=1.0`, `Cov-LDA` drops by **~69 percentage points** (`96.65% -> 27.92%`) while `MI` stays at `60.20%`. At `k=16, alpha=1.0`, `MI` remains near baseline (`64.43%`) with `Cov-LDA` cut roughly in half (`49.65%`).
-2. **Why `FB-Cov-LDA` Stays Saturated (~100%):** A single broadband spatial mixing matrix $M_i \in \mathbb{R}^{C 	imes C}$ aligns only the *sum* of sub-band covariances ($\sum_b C_i^{(b)}$), leaving per-band spatial covariances ($C_i^{(b)}$) distinct across subjects.
+2. **Why `FB-Cov-LDA` Stays Saturated (~100%):** A single broadband spatial mixing matrix $M_i \in \mathbb{R}^{C \times C}$ aligns only the *sum* of sub-band covariances ($\sum_b C_i^{(b)}$), leaving per-band spatial covariances ($C_i^{(b)}$) distinct across subjects.
 3. **Numerical Residual at `k=0, alpha=1.0`:** Because `eps=1e-4` regularization is added before whitening, a tiny $O(10^{-4})$ residual proportional to the original covariance survives. With zero task variance (`k=0`), LDA amplifies that residual (`92.55%`); once $O(1)$ task variance is retained (`k=4`), the true broadband suppression (`27.92%`) emerges.
 
 ### Pilot 03 — Multi-Band FFT Geodesic Shrinkage (`No-Go`)
@@ -65,3 +65,12 @@ This repository is strictly distinct from our prior empirical audit (`eg-brainpr
 | `EA+MBGeoShrink-k16-a1.0` | 55.02% | 94.63% | 98.48% |
 
 **Diagnosis:** Narrow-band 64-channel covariances on 4s epochs are rank-deficient (`rank < 64`), so per-band whitening amplifies nullspace artifacts and collapses MI to chance (`49.91%`), while `7 x k` retained directions plus FFT/Butterworth mismatch keep `FB-Cov256` at `97.73%`.
+
+### External Review & Diagnostic Check (`D01` — Before `P04`)
+Following a critical review of `P01`–`P03`, three methodological caveats are explicitly tracked before launching `P04`:
+1. **`P02` Cliff at `alpha=1.0`:** The sudden drop of `Cov-LDA` from `97.85%` (`alpha=0.95`) to `27.92%` (`alpha=1.0`) for `k=4` likely reflects a numerical regime change dominated by the regularization floor (`eps=1e-4`), not smooth privacy suppression. `FB-Cov256` also remains at `99.81%`, confirming identity survives in the signal.
+2. **`P03` Rank Deficiency:** Needs direct empirical verification via the eigenvalue spectrum and effective rank of `64×64` covariances on 4s narrow-band (`8–12 Hz`) epochs (theoretical `2·B·T ≈ 32 < 64`).
+3. **Evaluation Gaps to Close in `P04`:** Current pilots use a single split (`seed=42`), linear LDA attackers only, and a weak MI baseline (`Log-Cov LDA ~66%`).
+
+**Planned Next Step (`P04` — Path A):**
+After running `D01` (P02 `alpha/eps` sweep + P03 eigenspectrum), pivot to **Feature-Space Riemannian Differential Privacy (Path A)** with explicit **user-level** privacy accounting, norm clipping before the log-map, composition across `K` trials, stronger utility (`EEGNet` + `Log-Cov LDA`), and non-linear attackers (`MLP` / `kNN`).
