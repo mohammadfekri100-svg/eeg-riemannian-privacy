@@ -74,3 +74,11 @@ Following a critical review of `P01`–`P03`, three methodological caveats are e
 
 **Planned Next Step (`P04` — Path A):**
 After running `D01` (P02 `alpha/eps` sweep + P03 eigenspectrum), pivot to **Feature-Space Riemannian Differential Privacy (Path A)** with explicit **user-level** privacy accounting, norm clipping before the log-map, composition across `K` trials, stronger utility (`EEGNet` + `Log-Cov LDA`), and non-linear attackers (`MLP` / `kNN`).
+
+#### `D01` Diagnostic Results (`Completed`)
+- **Results:** `results/diag_01_p02_p03_checks.json`
+- **Check 1 (`P03` 8–12 Hz Rank):** Eigenvalues > `1e-2 * lambda_max` = `32.5/64` (matches theory `2*B*T = 32`); Spectral Effective Rank = `20.1/64`. Empirically confirms narrow-band rank deficiency.
+- **Check 2 (`P02` Cliff, `k=4`):**
+  - `eps=1e-4`: `alpha=0.99 -> Cov=96.15%`, `alpha=0.999 -> Cov=54.52%`, `alpha=1.0 -> Cov=27.92%`.
+  - `alpha=1.0`: `eps=1e-6 -> Cov=15.79%`, `eps=1e-4 -> Cov=27.92%`, `eps=1e-2 -> Cov=94.76%`.
+- **Conclusion:** Deterministic shrinkage is intrinsically brittle—even `1%` residual variance (`1-alpha=0.01` or `eps=1e-2`) restores `~95%` re-identification. This directly motivates **P04 (Path A: Clipped Tangent-Space Differential Privacy)**.

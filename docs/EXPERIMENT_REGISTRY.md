@@ -16,5 +16,5 @@
 
 ## 3. Standard JSON Schema
 Top-level keys: meta, status (running | completed | partial_runtime_disconnect), verdict (optional), rows.
-| D01 | Colab inline diagnostic (P02 eps/alpha + P03 eigenspectrum) | Colab CPU | stdout | Check P02 cliff at alpha in {0.99,0.999,1.0}, eps in {1e-6,1e-4,1e-2}; P03 8-12 Hz effective rank | Running / Planned |
+| D01 | Colab inline diagnostic (P02 eps/alpha + P03 eigenspectrum) | Colab CPU | stdout | Check P02 cliff at alpha in {0.99,0.999,1.0}, eps in {1e-6,1e-4,1e-2}; P03 8-12 Hz effective rank | Done (Verified P03 rank=20.1 & P02 1% residual sensitivity) |
 | P04 | scripts/pilot_04_riemannian_dp.py *(planned)* | Colab CPU/GPU | results/pilot_04_riemannian_dp.json | Path A: clipped tangent-space user-level DP, K-trial composition, EEGNet + MLP/kNN attackers | Planned |

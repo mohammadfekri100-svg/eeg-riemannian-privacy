@@ -1,0 +1,48 @@
+{
+  "meta": {
+    "experiment": "diag_01_p02_p03_checks",
+    "split_seed": 42
+  },
+  "status": "completed",
+  "check1_p03_rank_8_12Hz": {
+    "gt_1e-2_lmax": 32.5,
+    "gt_1e-3_lmax": 39.9,
+    "gt_1e-4_lmax": 46.4,
+    "gt_1e-6_lmax": 58.6,
+    "spectral_effective_rank": 20.1,
+    "theoretical_2BT": 32
+  },
+  "check2_p02_cliff_k4": [
+    {
+      "eps": 1e-06,
+      "alpha": 1.0,
+      "mi_logcov_lda": 57.68,
+      "id_cov_lda": 15.79
+    },
+    {
+      "eps": 0.0001,
+      "alpha": 0.99,
+      "mi_logcov_lda": 63.87,
+      "id_cov_lda": 96.15
+    },
+    {
+      "eps": 0.0001,
+      "alpha": 0.999,
+      "mi_logcov_lda": 63.23,
+      "id_cov_lda": 54.52
+    },
+    {
+      "eps": 0.0001,
+      "alpha": 1.0,
+      "mi_logcov_lda": 60.2,
+      "id_cov_lda": 27.92
+    },
+    {
+      "eps": 0.01,
+      "alpha": 1.0,
+      "mi_logcov_lda": 58.69,
+      "id_cov_lda": 94.76
+    }
+  ],
+  "verdict": "P03 rank deficiency empirically confirmed (eff_rank=20.1/64). P02 cliff is caused by LDA hyper-sensitivity to even 1% residual variance (1-alpha=0.01 or eps=1e-2 -> ~95% ID)."
+}
