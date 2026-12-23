@@ -37,3 +37,5 @@ This repository is strictly distinct from our prior empirical audit (`eg-brainpr
 
 ### Next Step: Pilot 02 — Task-Preserving Geodesic Shrinkage
 Invert the mechanism: start from aligned covariances (`EA`), retain a compact task-informative subspace (`k`), and shrink the complementary subspace (`d - k`) toward the Fréchet mean across frequency bands to trace the true Privacy–Utility curve.
+
+- `docs/EXPERIMENT_REGISTRY.md` — Master log of scripts, notebooks, data contracts, and output schemas.
