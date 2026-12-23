@@ -14,7 +14,7 @@ This roadmap tracks all theoretical derivations, tables, figures, and reviewer-c
 ---
 
 ## Phase 1 — Core `P04` Execution & Subject-Level Logging
-- [ ] Run `P04` smoke test (`--seeds 42 --eps 8,inf`) and verify `eps=inf` matches `EA` (`id_cov_lda ≈ 96.5%`).
+- [x] Run `P04` smoke test (`--seeds 42 --eps 8,inf`) and verify `eps=inf` matches `EA` (`id_cov_lda = 97.0%`, `MI = 66.6%`).
 - [ ] Run full 3-seed sweep (`--seeds 42,123,456 --eps 1,2,4,8,16,32,inf`) with atomic checkpointing.
 - [ ] Save per-subject test accuracies (for **subject-level bootstrap CIs**, avoiding conflating seed SD with CI).
 - [ ] Log `P04` JSON results and summary into `results/pilot_04_riemannian_dp.json` and `README.md`.

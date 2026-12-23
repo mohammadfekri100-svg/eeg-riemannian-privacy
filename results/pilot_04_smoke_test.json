@@ -1,0 +1,55 @@
+{
+  "meta": {
+    "experiment": "pilot_04_riemannian_dp_smoke_test",
+    "split_seed": 42,
+    "seeds": [
+      42
+    ],
+    "eps": [
+      8.0,
+      "inf"
+    ],
+    "n_id": 106,
+    "d": 2080,
+    "R": 8.933,
+    "sens": 17.866,
+    "mean_z_clip_sq": 69.85
+  },
+  "status": "passed",
+  "rows": [
+    {
+      "method": "TangentDP",
+      "eps": 8.0,
+      "seed": 42,
+      "noise_norm_over_R": 54.75,
+      "mi_logcov_lda": 49.1,
+      "id_cov_lda": 1.5,
+      "id_mlp": 0.8,
+      "id_knn1": 0.9,
+      "id_cov_lda_fusion10": 0.0
+    },
+    {
+      "method": "MatchedIsoTime",
+      "eps": 8.0,
+      "seed": 42,
+      "distortion_match_reached": false,
+      "noise_scale": 1000.0,
+      "mi_logcov_lda": 51.7,
+      "id_cov_lda": 1.5,
+      "id_mlp": 0.8,
+      "id_knn1": 1.0,
+      "id_cov_lda_fusion10": 0.9
+    },
+    {
+      "method": "TangentDP",
+      "eps": "inf",
+      "seed": 42,
+      "noise_norm_over_R": 0.0,
+      "mi_logcov_lda": 66.6,
+      "id_cov_lda": 97.0,
+      "id_mlp": 90.5,
+      "id_knn1": 49.1,
+      "id_cov_lda_fusion10": 100.0
+    }
+  ]
+}

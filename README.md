@@ -94,3 +94,14 @@ After running `D01` (P02 `alpha/eps` sweep + P03 eigenspectrum), pivot to **Feat
 - **Explicit Caveats:** EA matrices and clipping radius $R$ are fit on data (conditional guarantee); fixed trial split (`seed=42`), with multi-seed runs (`42, 123, 456`) varying noise and classifier initialization.
 
 - **Paper #2 Execution Roadmap (Theory, Tables, Figures, Controls):** `docs/PAPER2_ROADMAP.md`
+
+#### `P04` Smoke Test (`Passed` — `seed=42`, `d=2080`, `R=8.933`)
+- **Results:** `results/pilot_04_smoke_test.json`
+
+| Method | $\varepsilon$ | $\sigma\sqrt{d}/R$ | MI (Log-Cov LDA) | Cov-LDA | MLP | 1-NN | Fusion-10 |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `TangentDP` | $\infty$ *(clip only)* | 0.00 | 66.6% | 97.0% | 90.5% | 49.1% | 100.0% |
+| `TangentDP` | 8 | 54.75 | 49.1% | 1.5% | 0.8% | 0.9% | 0.0% |
+| `MatchedIsoTime` *(match=False)* | 8 | — | 51.7% | 1.5% | 0.8% | 1.0% | 0.9% |
+
+- **Takeaways:** Clipping alone (`eps=inf`) matches `EA` (`MI=66.6%`, `Cov-LDA=97.0%`). At `eps=8`, high dimensionality (`d=2080`) drives `noise/R = 54.75`, collapsing both MI and all attackers to chance; `MatchedIsoTime` saturates (`ok=False`). Full 3-seed sweep expanded to `eps in {1..512, inf}` to capture the full transition curve.

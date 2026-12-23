@@ -17,7 +17,7 @@
 ## 3. Standard JSON Schema
 Top-level keys: meta, status (running | completed | partial_runtime_disconnect), verdict (optional), rows.
 | D01 | Colab inline diagnostic (P02 eps/alpha + P03 eigenspectrum) | Colab CPU | stdout | Check P02 cliff at alpha in {0.99,0.999,1.0}, eps in {1e-6,1e-4,1e-2}; P03 8-12 Hz effective rank | Done (Verified P03 rank=20.1 & P02 1% residual sensitivity) |
-| P04 | scripts/pilot_04_riemannian_dp.py | Colab CPU | results/pilot_04_riemannian_dp.json | Path A: Analytic Gaussian TangentDP (replace-one-trial, clip R=p50, mu-GDP K=1/3/10) vs MatchedIsoTime; adaptive LDA/MLP/1-NN/Fusion10 | In Progress (Smoke Test) |
+| P04 | scripts/pilot_04_riemannian_dp.py | Colab CPU | results/pilot_04_riemannian_dp.json | Path A: Analytic Gaussian TangentDP (replace-one-trial, clip R=p50, mu-GDP K=1/3/10) vs MatchedIsoTime; adaptive LDA/MLP/1-NN/Fusion10 | Smoke Test Passed (eps=inf: 66.6/97.0; eps=8: chance, noise/R=54.75); Full 3-Seed Next |
 | P05 | scripts/pilot_05_dp_ablations.py *(planned)* | Colab CPU | results/pilot_05_dp_ablations.json | Clipping q/delta sensitivity, No-EA ablation, subject-level bootstrap CIs, DP distinguishing sanity check | Planned |
 | P06 | scripts/pilot_06_cross_session_neural.py *(optional)* | Colab GPU | results/pilot_06_cross_session_neural.json | Cross-session Lee evaluation & EEGNet utility comparison with Paper #1 | Optional |
 | ART | scripts/build_paper2_artifacts.py *(planned)* | Local Mac | figures/ + tables/ | Generate Paper #2 tables (T1-T8) and figures (F1-F8) per docs/PAPER2_ROADMAP.md | Planned |
