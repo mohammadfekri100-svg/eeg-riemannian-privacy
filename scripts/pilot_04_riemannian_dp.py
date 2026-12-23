@@ -41,7 +41,7 @@ def logcov_vec_blas(X: np.ndarray, eps_reg: float = 1e-5, chunk: int = 256) -> n
 
 # ---------- Exact DP accounting (Analytic Gaussian & mu-GDP) ----------
 def delta_gdp(eps: float, mu: float) -> float:
-    return float(norm.cdf(-eps / mu + mu / 2.0) - np.exp(eps) * norm.cdf(-eps / mu - mu / 2.0))
+    return float(norm.cdf(-eps / mu + mu / 2.0) - np.exp(eps + norm.logcdf(-eps / mu - mu / 2.0)))
 
 
 def sigma_for(eps: float, delta: float, sens: float) -> float:
