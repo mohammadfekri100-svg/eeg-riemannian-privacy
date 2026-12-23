@@ -82,3 +82,13 @@ After running `D01` (P02 `alpha/eps` sweep + P03 eigenspectrum), pivot to **Feat
   - `eps=1e-4`: `alpha=0.99 -> Cov=96.15%`, `alpha=0.999 -> Cov=54.52%`, `alpha=1.0 -> Cov=27.92%`.
   - `alpha=1.0`: `eps=1e-6 -> Cov=15.79%`, `eps=1e-4 -> Cov=27.92%`, `eps=1e-2 -> Cov=94.76%`.
 - **Conclusion:** Deterministic shrinkage is intrinsically brittle—even `1%` residual variance (`1-alpha=0.01` or `eps=1e-2`) restores `~95%` re-identification. This directly motivates **P04 (Path A: Clipped Tangent-Space Differential Privacy)**.
+
+### Pilot 04 — Clipped Tangent-Space Analytic Gaussian DP (`In Progress`)
+- **Script:** `scripts/pilot_04_riemannian_dp.py` (BLAS-accelerated, atomic & resumable JSON; `delta_gdp` stabilized via `norm.logcdf`)
+- **Results (pending):** `results/pilot_04_riemannian_dp.json`
+- **Mechanism & Accounting:**
+  - **Privacy Unit:** Replace-one-trial with L2 norm clipping to radius $R$ (50th percentile of train EA tangent norms), sensitivity $\Delta = 2R$.
+  - **Calibration:** Exact **Analytic Gaussian Mechanism** (Balle & Wang) for $arepsilon \in \{1, 2, 4, 8, 16, 32, \infty\}$ at $\delta = 10^{-5}$, plus exact $K$-trial composition via $\mu$-GDP ($K \in \{1, 3, 10\}$).
+  - **Adaptive Attackers:** `Cov-LDA`, `MLP (256)`, `1-NN` (on PCA-256), and oracle-linked `Cov-LDA Fusion-10`.
+  - **Baseline:** `MatchedIsoTime` (time-domain isotropic Gaussian noise matched to equal relative tangent distortion).
+- **Explicit Caveats:** EA matrices and clipping radius $R$ are fit on data (conditional guarantee); fixed trial split (`seed=42`), with multi-seed runs (`42, 123, 456`) varying noise and classifier initialization.
