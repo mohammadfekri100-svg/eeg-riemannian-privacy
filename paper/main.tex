@@ -7,6 +7,8 @@
 \usepackage{booktabs}
 \usepackage{url}
 \usepackage{placeins}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,fit,backgrounds}
 
 \newtheorem{theorem}{Theorem}
 \newtheorem{proposition}{Proposition}
@@ -40,8 +42,9 @@ Riemannian covariance features on the symmetric positive definite (SPD) manifold
 EEG recordings carry highly discriminative biometric traits across resting-state and task paradigms~\cite{gui2019survey}. While Riemannian covariance classifiers~\cite{barachant2012multiclass} and EA~\cite{he2020transfer} improve cross-subject transfer by whitening second-order statistics, residual subject-specific covariance structure remains vulnerable to adaptive re-identification. Prior privacy-preserving BCI studies have explored adversarial representation learning to suppress subject identity~\cite{ozdenizci2019adversarial}; however, empirical adversarial defenses lack worst-case mathematical guarantees against newly trained attackers. Formal DP~\cite{dwork2014algorithmic} with exact Gaussian calibration~\cite{balle2018analytic,dong2022gaussian} offers post-processing immunity, yet its feasibility for high-dimensional per-trial Riemannian EEG features ($d=C(C+1)/2$) under multi-trial fusion attacks has not been systematically established.
 
 \section{Methods and Privacy Accounting}
+\input{sections/fig_pipeline.tex}
 \subsection{Data, Alignment, and Tangent Representation}
-On PhysioNet EEGMMIDB~\cite{schalk2004bci2000} ($N=106$ subjects, $C=64$ channels, $T=640$ samples at $160\,\mathrm{Hz}$), we apply subject-specific EA~\cite{he2020transfer} and map each regularized trial covariance to its $d = C(C+1)/2 = 2080$-dimensional Log-Euclidean tangent vector $z \in \mathbb{R}^{2080}$~\cite{barachant2012multiclass}.
+On PhysioNet EEGMMIDB~\cite{schalk2004bci2000} ($N=106$ subjects, $C=64$ channels, $T=640$ samples at $160\,\mathrm{Hz}$), we apply subject-specific EA~\cite{he2020transfer} (Fig.~\ref{fig:pipeline}) and map each regularized trial covariance to its $d = C(C+1)/2 = 2080$-dimensional Log-Euclidean tangent vector $z \in \mathbb{R}^{2080}$~\cite{barachant2012multiclass}.
 
 \subsection{Privacy Unit vs.\ Multi-Trial Fusion}
 Under the \emph{replace-one-trial} unit, each trial is released once as an independent record; releasing $K$ distinct trials satisfies parallel composition (each trial retains $\varepsilon_1$), which does \emph{not} bound re-identification of a subject across their $K$ trials. For a subject-level $K$-trial release (simultaneous replacement of $K$ trials from one subject), Proposition~\ref{prop:sensitivity} and Theorem~\ref{thm:gdp} yield exact $K$-trial \emph{group-privacy} budgets $\varepsilon^{\text{grp}}_K$ via $\mu$-GDP~\cite{dong2022gaussian} (Table~\ref{tab:p04_accounting}).

@@ -1,0 +1,43 @@
+\begin{figure*}[t]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+  font=\footnotesize,
+  node distance=5mm and 6mm,
+  box/.style={rectangle, rounded corners=2.5pt, draw=black!75, thick, fill=gray!6, align=center, minimum height=10.5mm, inner sep=4pt},
+  dpbox/.style={rectangle, rounded corners=2.5pt, draw=blue!70!black, thick, fill=blue!7, align=center, minimum height=10.5mm, inner sep=4pt},
+  utilbox/.style={rectangle, rounded corners=2.5pt, draw=green!50!black, thick, fill=green!7, align=center, minimum height=9.5mm, inner sep=4pt},
+  advbox/.style={rectangle, rounded corners=2.5pt, draw=red!70!black, thick, fill=red!7, align=center, minimum height=9.5mm, inner sep=4pt},
+  arr/.style={-{Stealth[length=2.2mm]}, thick, draw=black!80}
+]
+
+\node[box] (eeg) {64-ch EEG Epoch\\$X_k \in \mathbb{R}^{64 \times 640}$};
+\node[box, right=of eeg] (ea) {Euclidean Alignment\\\& Covariance $P_k \in \mathcal{S}_{++}^{64}$};
+\node[box, right=of ea] (tan) {Log-Euclidean Map\\$z_k = \phi(\log P_k) \in \mathbb{R}^{2080}$};
+
+\node[dpbox, right=8mm of tan] (proj) {Subspace Projection\\$U^\top z_k \in \mathbb{R}^{d_{\mathrm{sub}}}$\\{\scriptsize (P04: $d{=}2080$, P05: $8\text{--}64$)}};
+\node[dpbox, right=of proj] (clip) {$L_2$ Clipping\\$\tilde{z}_k = \Pi_R(\cdot)$\\{\scriptsize ($\Delta_1 = 2R$)}};
+\node[dpbox, right=of clip] (dp) {Analytic Gaussian DP\\$\hat{z}_k = \tilde{z}_k + \mathcal{N}(0, \sigma^2 I)$\\{\scriptsize ($\mu\text{-GDP}$, $\delta=10^{-5}$)}};
+
+\node[utilbox, right=9mm of dp, yshift=7.5mm] (mi) {\textbf{Utility (MI Decoding)}\\Single-Trial Log-Cov LDA\\{\scriptsize No averaging gain; noise $\propto \sigma\sqrt{d}/R$}};
+\node[advbox, right=9mm of dp, yshift=-7.5mm] (adv) {\textbf{Adaptive Threat Model}\\Cov-LDA / MLP / 1-NN + \textbf{Fusion-$K$}\\{\scriptsize Noise norm reduced by $\sqrt{K}$ (Prop.~\ref{prop:snr})}};
+
+\draw[arr] (eeg) -- (ea);
+\draw[arr] (ea) -- (tan);
+\draw[arr] (tan) -- (proj);
+\draw[arr] (proj) -- (clip);
+\draw[arr] (clip) -- (dp);
+\draw[arr] (dp.east) -- ++(3.5mm,0) |- (mi.west);
+\draw[arr] (dp.east) -- ++(3.5mm,0) |- (adv.west);
+
+\begin{scope}[on background layer]
+  \node[draw=black!35, dashed, rounded corners=4pt, inner sep=4pt, fit=(eeg)(ea)(tan), label={[font=\scriptsize\bfseries]above:1. Riemannian Representation (Non-DP)}] {};
+  \node[draw=blue!45, dashed, rounded corners=4pt, inner sep=4pt, fit=(proj)(clip)(dp), label={[font=\scriptsize\bfseries, text=blue!70!black]above:2. Per-Trial Local DP Mechanism}] {};
+  \node[draw=black!35, dashed, rounded corners=4pt, inner sep=4pt, fit=(mi)(adv), label={[font=\scriptsize\bfseries]above:3. Evaluation (Post-Processing)}] {};
+\end{scope}
+
+\end{tikzpicture}%
+}
+\caption{System and threat model for per-trial Riemannian tangent-space Differential Privacy (P04--P05). Formal $(\varepsilon,\delta)$ guarantees are conditional on fixed non-DP alignment and projection $(W_{\mathrm{EA}}, U, R)$ and inherit post-processing immunity against adaptive single-trial and $K$-trial fusion attackers.}
+\label{fig:pipeline}
+\end{figure*}
