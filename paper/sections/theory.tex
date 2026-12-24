@@ -22,7 +22,7 @@ By symmetry of $A = \log P_1 - \log P_2$, $\|A\|_F^2 = \sum_i A_{ii}^2 + 2\sum_{
 
 \begin{theorem}[Conservative $\mu$-GDP Calibration and Group Privacy]
 \label{thm:gdp}
-Conditioned on fixed $(W_{\mathrm{EA}}, U, R)$, releasing $\hat{z}_k = \tilde{z}_k + w_k$ with independent $w_k \sim \mathcal{N}(0, \sigma^2 I_{d_{\mathrm{sub}}})$ satisfies:
+Conditioned on fixed $(W_{\mathrm{EA}}, U, R)$ (i.e., \emph{Conditional Feature-Level DP}), releasing $\hat{z}_k = \tilde{z}_k + w_k$ with independent $w_k \sim \mathcal{N}(0, \sigma^2 I_{d_{\mathrm{sub}}})$ satisfies:
 \begin{enumerate}
   \item \emph{Single-trial DP:} $\mu_1$-GDP with conservative bound $\mu_{\mathrm{bound}} = 2R/\sigma \ge \Delta_1/\sigma$, which converts tightly to $(\varepsilon, \delta)$-DP iff
   \[
@@ -36,27 +36,27 @@ Conditioned on fixed $(W_{\mathrm{EA}}, U, R)$, releasing $\hat{z}_k = \tilde{z}
 By the Analytic Gaussian Mechanism~\cite{balle2018analytic} and $\mu$-GDP~\cite{dong2022gaussian}, calibrating to the upper bound $2R \ge \Delta_1$ ensures $\mu_1 \le \mu_{\mathrm{bound}}$ with exact conversion $\delta(\varepsilon,\mu_{\mathrm{bound}})$. For $K$ independent trial releases, isotropic noise covariance $\sigma^2 I_{K d_{\mathrm{sub}}}$ combined with $\Delta_K \le 2R\sqrt{K}$ (Proposition~\ref{prop:sensitivity}) yields $\mu_K = \sqrt{K}\,\mu_{\mathrm{bound}}$. Post-processing immunity~\cite{dwork2014algorithmic} applies to each respective release unit.
 \end{proof}
 
-\begin{theorem}[Privacy--Utility Trade-Off Bound Under Isotropic Per-Trial DP]
+\begin{theorem}[1D Projected Privacy--Utility Trade-Off Under Isotropic Per-Trial DP]
 \label{thm:tradeoff}
-Consider an additive post-clipping model $\tilde{z}_{s,k} = \mu_s + \tau_{y_k} + \eta_k$ in $\mathbb{R}^{d_{\mathrm{sub}}}$, where $\mu_s$ is the subject-specific biometric offset (pairwise separation $\delta_{\mathrm{ID}} = \|\mu_s - \mu_{s'}\|_2$), $\tau_{y_k} \in \{\tau_0, \tau_1\}$ is the MI task component (separation $\delta_{\mathrm{MI}} = \|\tau_1 - \tau_0\|_2$), and $\eta_k$ is zero-mean trial variability with $\mathrm{Cov}(\eta_k) = \Sigma_\eta$ and uncorrelated across trials ($\mathrm{Cov}(\eta_i, \eta_j) = 0$ for $i \neq j$). Under i.i.d.\ isotropic DP noise $w_k \sim \mathcal{N}(0, \sigma^2 I_{d_{\mathrm{sub}}})$:
+Consider an additive post-clipping model $\tilde{z}_{s,k} = \mu_s + \tau_{y_k} + \eta_k$ in $\mathbb{R}^{d_{\mathrm{sub}}}$, where $\mu_s$ is the subject-specific biometric offset (pairwise separation $\delta_{\mathrm{ID}} = \|\mu_s - \mu_{s'}\|_2$ along unit direction $u_{\mathrm{ID}} = (\mu_s - \mu_{s'})/\delta_{\mathrm{ID}}$), $\tau_{y_k} \in \{\tau_0, \tau_1\}$ is the MI task component (separation $\delta_{\mathrm{MI}} = \|\tau_1 - \tau_0\|_2$ along $u_{\mathrm{MI}} = (\tau_1 - \tau_0)/\delta_{\mathrm{MI}}$), and $\eta_k$ is zero-mean trial variability with $\mathrm{Cov}(\eta_k) = \Sigma_\eta$ and uncorrelated across trials ($\mathrm{Cov}(\eta_i, \eta_j) = 0$ for $i \neq j$). Assume that each $K$-trial fusion block is class-balanced (or matched in class composition across subjects) so that $\frac{1}{K}\sum_{k=1}^K \tau_{y_k} = \bar{\tau}$ is constant across subjects. Under i.i.d.\ isotropic DP noise $w_k \sim \mathcal{N}(0, \sigma^2 I_{d_{\mathrm{sub}}})$:
 \begin{enumerate}
   \item \emph{Noise scaling:} $\mathbb{E}[\|w_k\|_2^2] = \sigma^2 d_{\mathrm{sub}}$, so the noise-to-clipping norm ratio scales as $(\sigma/R)\sqrt{d_{\mathrm{sub}}}$.
-  \item \emph{Asymmetric SNR under $K$-trial fusion:} Averaging $K$ trials from subject $s$ reduces noise variance to $\sigma^2/K$ (amplitude norm reduced by $\sqrt{K}$), yielding a $K$-trial subject-ID power SNR of
+  \item \emph{Asymmetric 1D projected power SNR:} Averaging $K$ trials from subject $s$ cancels $\bar{\tau}$ between subjects and reduces noise variance to $\sigma^2/K$ (amplitude norm reduced by $\sqrt{K}$), yielding a 1D projected subject-ID power SNR along $u_{\mathrm{ID}}$ of
   \[
     \mathrm{SNR}_{\mathrm{ID}}^{(K)} \ge \frac{K\,\delta_{\mathrm{ID}}^2}{\sigma^2 + \lambda_{\max}(\Sigma_\eta)},
   \]
-  whereas single-trial MI decoding receives no averaging gain, with power SNR bounded by
+  whereas single-trial MI decoding along $u_{\mathrm{MI}}$ receives no averaging gain, with 1D projected power SNR bounded by
   \[
     \mathrm{SNR}_{\mathrm{MI}}^{(1)} \le \frac{\delta_{\mathrm{MI}}^2}{\sigma^2 + \lambda_{\min}(\Sigma_\eta)}.
   \]
-  \item \emph{Coupled trade-off:} Enforcing $\mathrm{SNR}_{\mathrm{ID}}^{(K)} \le \gamma_{\mathrm{ID}}$ requires $\sigma^2 \ge \frac{K\,\delta_{\mathrm{ID}}^2}{\gamma_{\mathrm{ID}}} - \lambda_{\max}(\Sigma_\eta)$, which (in the DP-noise-dominated regime $\sigma^2 \gg \lambda_{\max}(\Sigma_\eta)$) upper-bounds single-trial MI power SNR by
+  \item \emph{Coupled trade-off:} Enforcing $\mathrm{SNR}_{\mathrm{ID}}^{(K)} \le \gamma_{\mathrm{ID}}$ requires $\sigma^2 \ge \frac{K\,\delta_{\mathrm{ID}}^2}{\gamma_{\mathrm{ID}}} - \lambda_{\max}(\Sigma_\eta)$, which (in the DP-noise-dominated regime $\sigma^2 \gg \lambda_{\max}(\Sigma_\eta)$) upper-bounds the single-trial 1D projected MI power SNR by
   \[
     \mathrm{SNR}_{\mathrm{MI}}^{(1)} \lesssim \frac{\gamma_{\mathrm{ID}}}{K} \cdot \frac{\delta_{\mathrm{MI}}^2}{\delta_{\mathrm{ID}}^2}.
   \]
 \end{enumerate}
 \end{theorem}
 \begin{proof}
-Since $w_k \sim \mathcal{N}(0, \sigma^2 I_{d_{\mathrm{sub}}})$, $\mathbb{E}[\|w_k\|_2^2] = \sigma^2 d_{\mathrm{sub}}$. Projecting along the unit direction $u_{\mathrm{MI}} = (\tau_1-\tau_0)/\delta_{\mathrm{MI}}$, the total single-trial noise variance is $\sigma^2 + u_{\mathrm{MI}}^\top \Sigma_\eta u_{\mathrm{MI}} \ge \sigma^2 + \lambda_{\min}(\Sigma_\eta)$, giving the upper bound on $\mathrm{SNR}_{\mathrm{MI}}^{(1)}$. For $K$-trial averaging $\bar{z}_K = \frac{1}{K}\sum_{k=1}^K (\tilde{z}_{s,k}+w_k)$, independence of $w_k$ and uncorrelatedness of $\eta_k$ yield projected variance $(\sigma^2 + u_{\mathrm{ID}}^\top \Sigma_\eta u_{\mathrm{ID}})/K \le (\sigma^2 + \lambda_{\max}(\Sigma_\eta))/K$ along $u_{\mathrm{ID}} = (\mu_s-\mu_{s'})/\delta_{\mathrm{ID}}$, yielding the lower bound on $\mathrm{SNR}_{\mathrm{ID}}^{(K)}$. Solving $\mathrm{SNR}_{\mathrm{ID}}^{(K)} \le \gamma_{\mathrm{ID}}$ for $\sigma^2$ and substituting into $\mathrm{SNR}_{\mathrm{MI}}^{(1)}$ yields the coupled bound.
+Since $w_k \sim \mathcal{N}(0, \sigma^2 I_{d_{\mathrm{sub}}})$, $\mathbb{E}[\|w_k\|_2^2] = \sigma^2 d_{\mathrm{sub}}$. Projecting a single trial onto $u_{\mathrm{MI}}$, the total variance is $\sigma^2 + u_{\mathrm{MI}}^\top \Sigma_\eta u_{\mathrm{MI}} \ge \sigma^2 + \lambda_{\min}(\Sigma_\eta)$, giving the upper bound on $\mathrm{SNR}_{\mathrm{MI}}^{(1)}$. For $K$-trial averaging $\bar{z}_{s,K} = \mu_s + \bar{\tau} + \bar{\eta}_K + \bar{w}_K$, the constant $\bar{\tau}$ cancels in $\bar{z}_{s,K} - \bar{z}_{s',K}$; independence of $w_k$ and uncorrelatedness of $\eta_k$ yield projected variance $(\sigma^2 + u_{\mathrm{ID}}^\top \Sigma_\eta u_{\mathrm{ID}})/K \le (\sigma^2 + \lambda_{\max}(\Sigma_\eta))/K$ along $u_{\mathrm{ID}}$, yielding the lower bound on $\mathrm{SNR}_{\mathrm{ID}}^{(K)}$. Solving $\mathrm{SNR}_{\mathrm{ID}}^{(K)} \le \gamma_{\mathrm{ID}}$ for $\sigma^2$ and substituting into $\mathrm{SNR}_{\mathrm{MI}}^{(1)}$ yields the coupled bound.
 \end{proof}
 
 \begin{proposition}[Effective Rank Reduction in Narrow-Band EEG Covariances]
