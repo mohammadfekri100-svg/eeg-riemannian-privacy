@@ -1,44 +1,55 @@
-\documentclass[11pt,a4paper]{article}
-\usepackage[margin=1in]{geometry}
-\usepackage{amsmath,amssymb,amsthm}
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts,amsthm}
 \usepackage{graphicx}
 \usepackage{booktabs}
-\usepackage{hyperref}
+\usepackage{url}
 
 \newtheorem{theorem}{Theorem}
 \newtheorem{proposition}{Proposition}
 
 \graphicspath{{../figures/}}
 
-\title{Limitations of Riemannian Tangent-Space Differential Privacy for Motor-Imagery EEG}
-\author{Mohammad Reza Fekri}
-\date{\today}
-
 \begin{document}
+
+\title{Limitations of Riemannian Tangent-Space Differential Privacy for Motor-Imagery EEG}
+
+\author{\IEEEauthorblockN{Mohammad Reza Fekri}
+\IEEEauthorblockA{\textit{Department of Sports Engineering} \\
+\textit{University of Tehran}\\
+Tehran, Iran \\
+mohammad.fekri@ut.ac.ir}}
+
 \maketitle
 
 \begin{abstract}
-Covariance-based Riemannian representations preserve strong biometric signatures in electroencephalography (EEG) even after Euclidean Alignment (EA). We audit deterministic tangent-space defenses (low-rank projection, broadband geodesic shrinkage, and multi-band FFT shrinkage) and evaluate clipped Log-Euclidean tangent-space local Differential Privacy (DP) using the exact Analytic Gaussian Mechanism on PhysioNet EEGMMIDB ($N=106$, $C=64$, $d=2080$). Deterministic shrinkage proves brittle---even $1\%$ residual variance restores $\sim 95\%$ re-identification---while narrow-band 4\,s covariances are intrinsically rank-deficient (effective rank $20.1/64$, matching $2BT=32<64$). Under full-dimensional ($d=2080$) per-trial tangent-space DP ($\delta=10^{-5}$), noise scaling as $\sigma\sqrt{d}/R$ destroys motor-imagery (MI) utility (Log-Cov LDA) across all $\varepsilon \le 256$ (49--52\%), while at $\varepsilon=512$ 10-trial fusion re-identification rebounds to $69.8 \pm 4.7\%$ against $53.7 \pm 0.4\%$ MI. Crucially, reducing dimensionality up to $260\times$ via train-fitted PCA-subspace DP ($d_{\text{sub}} \in \{8, 16, 32, 64\}$, P05; formal guarantees conditional on fixed non-DP EA, PCA, and clipping radius $R$) still fails to open a viable operating window: seed-averaged MI remains near chance ($\le 52.2\%$) for all $\varepsilon \le 32$ (in part due to narrow unperturbed subspace MI headroom of $56.0$--$61.7\%$), whereas 10-trial fusion reaches $28.9\%$ (95\% subject-bootstrap CI $[23.0, 35.2]\%$) at $d_{\text{sub}}=64, \varepsilon=32$. These theoretical and empirical findings explain why per-trial tangent-space DP fails on 64-channel EEG and motivate subject-level aggregated mechanisms.
+Covariance-based Riemannian representations preserve strong biometric signatures in electroencephalography (EEG) even after Euclidean Alignment (EA). We audit deterministic tangent-space defenses (low-rank projection, broadband geodesic shrinkage, and multi-band FFT shrinkage) and evaluate clipped Log-Euclidean tangent-space local Differential Privacy (DP) using the exact Analytic Gaussian Mechanism on PhysioNet EEGMMIDB ($N=106$, $C=64$, $d=2080$). Deterministic shrinkage proves brittle---even $1\%$ residual variance restores $\sim 95\%$ re-identification---while narrow-band 4\,s covariances are approximately rank-deficient (effective rank $20.1/64$, matching $2BT=32<64$). Under full-dimensional ($d=2080$) per-trial tangent-space DP ($\delta=10^{-5}$), noise scaling as $\sigma\sqrt{d}/R$ destroys motor-imagery (MI) utility (Log-Cov LDA) across all $\varepsilon \le 256$ (49--52\%), while at $\varepsilon=512$ 10-trial fusion re-identification rebounds to $69.8 \pm 4.7\%$ against $53.7 \pm 0.4\%$ MI. Crucially, reducing dimensionality up to $260\times$ via train-fitted PCA-subspace DP ($d_{\text{sub}} \in \{8, 16, 32, 64\}$, P05; formal guarantees conditional on fixed non-DP EA, PCA, and clipping radius $R$) still fails to open a viable operating window: seed-averaged MI remains near chance ($\le 52.2\%$) for all $\varepsilon \le 32$ (in part due to narrow unperturbed subspace MI headroom of $56.0$--$61.7\%$), whereas 10-trial fusion reaches $28.9\%$ (95\% subject-bootstrap CI $[23.0, 35.2]\%$) at $d_{\text{sub}}=64, \varepsilon=32$. These theoretical and empirical findings explain why per-trial tangent-space DP fails on 64-channel EEG and motivate subject-level aggregated mechanisms.
 \end{abstract}
 
+\begin{IEEEkeywords}
+Electroencephalography (EEG), Differential Privacy, Riemannian Geometry, Brain--Computer Interface, Biometric Privacy.
+\end{IEEEkeywords}
+
 \section{Introduction}
-Riemannian covariance features on the symmetric positive definite (SPD) manifold are widely used in motor-imagery (MI) brain--computer interfaces (BCIs), yet they expose persistent subject-specific brainprints. Following our prior empirical audit, this paper investigates whether post-hoc covariance shrinkage or formal Differential Privacy (DP) in the Log-Euclidean tangent space---both full-dimensional and low-dimensional subspace---can suppress adaptive re-identification while preserving MI utility.
+Riemannian covariance features on the symmetric positive definite (SPD) manifold are widely used in motor-imagery (MI) brain--computer interfaces (BCIs)~\cite{barachant2012multiclass}, yet they expose persistent subject-specific brainprints even after Euclidean Alignment (EA)~\cite{he2020transfer}. This paper investigates whether post-hoc covariance shrinkage or formal Differential Privacy (DP)~\cite{balle2018analytic,dong2022gaussian} in the Log-Euclidean tangent space---both full-dimensional and low-dimensional subspace---can suppress adaptive re-identification while preserving MI utility.
 
 \section{Methods and Privacy Accounting}
 \subsection{Data, Alignment, and Tangent Representation}
-On PhysioNet EEGMMIDB ($N=106$ subjects, $C=64$ channels, $T=640$ samples at $160\,\mathrm{Hz}$), we apply subject-specific Euclidean Alignment (EA) and map each regularized trial covariance to its $d = C(C+1)/2 = 2080$-dimensional Log-Euclidean tangent vector $z \in \mathbb{R}^{2080}$.
+On PhysioNet EEGMMIDB~\cite{schalk2004bci2000} ($N=106$ subjects, $C=64$ channels, $T=640$ samples at $160\,\mathrm{Hz}$), we apply subject-specific EA~\cite{he2020transfer} and map each regularized trial covariance to its $d = C(C+1)/2 = 2080$-dimensional Log-Euclidean tangent vector $z \in \mathbb{R}^{2080}$~\cite{barachant2012multiclass}.
 
 \subsection{Privacy Unit vs.\ Multi-Trial Fusion}
-Under the \emph{replace-one-trial} unit, each trial is released once as an independent record; releasing $K$ distinct trials satisfies parallel composition (each trial retains $\varepsilon_1$), which does \emph{not} bound re-identification of a subject across their $K$ trials. For a subject-level $K$-trial release (simultaneous replacement of $K$ trials from one subject), Proposition~\ref{prop:sensitivity} and Theorem~\ref{thm:gdp} yield exact $K$-trial \emph{group-privacy} budgets $\varepsilon^{\text{grp}}_K$ via $\mu$-GDP (Table~\ref{tab:p04_accounting}).
+Under the \emph{replace-one-trial} unit, each trial is released once as an independent record; releasing $K$ distinct trials satisfies parallel composition (each trial retains $\varepsilon_1$), which does \emph{not} bound re-identification of a subject across their $K$ trials. For a subject-level $K$-trial release (simultaneous replacement of $K$ trials from one subject), Proposition~\ref{prop:sensitivity} and Theorem~\ref{thm:gdp} yield exact $K$-trial \emph{group-privacy} budgets $\varepsilon^{\text{grp}}_K$ via $\mu$-GDP~\cite{dong2022gaussian} (Table~\ref{tab:p04_accounting}).
 
 \subsection{Explicit Scope and Limitations}
-First, EA whitening matrices are fitted per subject on subject data, and PCA ($U$) and clipping radius $R$ are fitted on training data without DP; formal guarantees are therefore conditional on fixed $(W_{\text{EA}}, U, R)$. Second, MI utility is evaluated with Log-Cov LDA ($66.6\%$ unperturbed), which is weaker than neural decoders (e.g., EEGNet $\sim 80\%$). Third, $\varepsilon \ge 64$ provides weak formal guarantees and is reported only to map the utility transition. Fourth, for P05 we report 95\% subject-level bootstrap CIs ($B=2000$) over the $N=106$ subjects rather than seed SD alone.
+First, EA whitening matrices are fitted per subject on subject data, and PCA ($U$) and clipping radius $R$ are fitted on training data without DP; formal guarantees are therefore conditional on fixed $(W_{\text{EA}}, U, R)$. Second, MI utility is evaluated with Log-Cov LDA ($66.6\%$ unperturbed), which is weaker than neural decoders (e.g., EEGNet~\cite{lawhern2018eegnet} $\sim 80\%$). Third, $\varepsilon \ge 64$ provides weak formal guarantees and is reported only to map the utility transition. Fourth, for P05 we report 95\% subject-level bootstrap CIs ($B=2000$) over the $N=106$ subjects rather than seed SD alone.
 
 \input{sections/theory.tex}
 
 \section{Results}
 \subsection{Failure of Deterministic Shrinkage (P01--P03 and D01)}
-Low-rank tangent projection (P01) leaves both broadband and filter-bank covariance attackers at $100\%$. Broadband geodesic shrinkage (P02) exhibits a sharp numerical cliff at $\alpha=1.0$, where even $1\%$ residual variance ($1-\alpha=0.01$ or $\epsilon_{\text{reg}}=10^{-2}$) restores Cov-LDA to $\sim 95\%$ while FB-Cov remains at $99.81\%$. Multi-band 7-band FFT shrinkage (P03) collapses MI to $49.91\%$ due to narrow-band rank deficiency (Proposition~\ref{prop:rank}; empirical effective rank $20.1/64$).
+Low-rank tangent projection (P01) leaves both broadband and filter-bank covariance attackers at $100\%$. Broadband geodesic shrinkage (P02) exhibits a sharp numerical cliff at $\alpha=1.0$, where even $1\%$ residual variance ($1-\alpha=0.01$ or $\epsilon_{\text{reg}}=10^{-2}$) restores Cov-LDA to $\sim 95\%$ while FB-Cov remains at $99.81\%$. Multi-band 7-band FFT shrinkage (P03) collapses MI to $49.91\%$ due to narrow-band rank deficiency (Proposition~\ref{prop:rank}~\cite{slepian1961prolate}; empirical effective rank $20.1/64$).
 
 \subsection{Full-Dimensional Per-Trial Tangent-Space DP (P04)}
 Table~\ref{tab:p04_main} and Fig.~\ref{fig:p04_privacy_utility} summarize the 3-seed P04 sweep. Clipping alone ($\varepsilon=\infty$) preserves EA performance ($\mathrm{MI}=66.6\%$, $\mathrm{Cov\text{-}LDA}=97.0\%$, $\mathrm{Fusion\text{-}10}=100.0\%$). By Proposition~\ref{prop:snr}, noise scales as $\sigma\sqrt{d}/R$ with $\sqrt{2080}\approx 45.6$ (Fig.~\ref{fig:p04_noise_comp}), keeping MI near chance ($\le 51.8\%$) for all $\varepsilon \le 256$. At $\varepsilon=512$, Fusion-10 rebounds to $69.8 \pm 4.7\%$ while single-trial MI is $53.7 \pm 0.4\%$.
@@ -48,40 +59,41 @@ Table~\ref{tab:p04_main} and Fig.~\ref{fig:p04_privacy_utility} summarize the 3-
 
 \begin{figure}[t]
   \centering
-  \includegraphics[width=\linewidth]{fig1_privacy_utility_p04.pdf}
+  \includegraphics[width=\columnwidth]{fig1_privacy_utility_p04.pdf}
   \caption{Full-dimensional ($d=2080$) per-trial TangentDP sweep (mean $\pm$ SD over 3 seeds).}
   \label{fig:p04_privacy_utility}
 \end{figure}
 
 \begin{figure}[t]
   \centering
-  \includegraphics[width=\linewidth]{fig2_noise_and_composition.pdf}
+  \includegraphics[width=\columnwidth]{fig2_noise_and_composition.pdf}
   \caption{(a) Dimensionality scaling ($\sigma\sqrt{d}/R$ vs.\ $\varepsilon$); (b) exact $K$-trial group-privacy budgets $\varepsilon^{\text{grp}}_K$ under $\mu$-GDP.}
   \label{fig:p04_noise_comp}
 \end{figure}
 
 \begin{figure}[t]
   \centering
-  \includegraphics[width=0.85\linewidth]{fig3_pareto_p02_p03_p04.pdf}
+  \includegraphics[width=\columnwidth]{fig3_pareto_p02_p03_p04.pdf}
   \caption{Privacy--utility trade-off across P02--P04 in full $d=2080$ tangent space.}
   \label{fig:p04_pareto}
 \end{figure}
 
 \subsection{Low-Dimensional PCA-Subspace DP (P05)}
-To test whether P04's failure was merely an artifact of $d=2080$, we projected tangent vectors onto train-fitted PCA subspaces ($d_{\text{sub}} \in \{8, 16, 32, 64\}$), clipped to the median subspace norm $R_{\text{sub}}$, and applied Analytic Gaussian DP (Table~\ref{tab:p05_subspace}). All 28/28 Clopper--Pearson empirical distinguishing sanity checks on the Gaussian mechanism passed ($\hat{\varepsilon}_{\text{emp}} \le \varepsilon$). Even in $d_{\text{sub}}=8$--$64$, no operating window emerges: seed-averaged MI-LDA remains near chance ($\le 52.2\%$, with single-seed fluctuations up to $53.6\%$) for all $\varepsilon \le 32$. Without noise ($\varepsilon=\infty$), train-fitted PCA induces a non-DP trade-off that reduces Cov-LDA ID to $15.5\%$ at $d_{\text{sub}}=8$ but simultaneously lowers unperturbed MI-LDA to $56.0$--$61.7\%$, leaving narrow utility headroom before DP noise is added. At $d_{\text{sub}}=64, \varepsilon=32$, Fusion-10 reaches $28.9\%$ (95\% subject-bootstrap CI $[23.0, 35.2]\%$) while MI stays at $50.5 \pm 1.1\%$.
+To test whether P04's failure was merely an artifact of $d=2080$, we projected tangent vectors onto train-fitted PCA subspaces ($d_{\text{sub}} \in \{8, 16, 32, 64\}$), clipped to the median subspace norm $R_{\text{sub}}$, and applied Analytic Gaussian DP (Table~\ref{tab:p05_subspace}). All 28/28 Clopper--Pearson empirical distinguishing sanity checks on the Gaussian mechanism passed ($\hat{\varepsilon}_{\text{emp}} \le \varepsilon$). Even in $d_{\text{sub}}=8$--$64$, no operating window emerges: seed-averaged MI-LDA remains near chance ($\le 52.2\%$, with single-seed fluctuations up to $53.6\%$) for all $\varepsilon \le 32$. Without noise ($\varepsilon=\infty$), train-fitted PCA induces a non-DP trade-off that reduces Cov-LDA ID to $15.5\%$ at $d_{\text{sub}}=8$ but simultaneously lowers unperturbed MI-LDA to $56.0$--$61.7\%$, leaving narrow utility headroom before DP noise is added. At $d_{\text{sub}}=64, \varepsilon=32$, Fusion-10 reaches $28.9\%$ (95\% subject-bootstrap CI $[23.0, 35.2]\%$) while MI stays at $50.5 \pm 1.1\%$ (Fig.~\ref{fig:p05_subspace}).
 
 \input{../tables/table3_p05_subspace.tex}
 
-\IfFileExists{../figures/fig4_p05_subspace_dp.pdf}{
-\begin{figure}[t]
+\begin{figure*}[t]
   \centering
-  \includegraphics[width=\linewidth]{fig4_p05_subspace_dp.pdf}
+  \includegraphics[width=0.92\textwidth]{fig4_p05_subspace_dp.pdf}
   \caption{P05 PCA-subspace DP ($d_{\text{sub}} \in \{8,16,32,64\}$): (a) MI-LDA utility remains at chance across $\varepsilon_1 \le 32$; (b) 10-trial fusion re-identification rebounds with 95\% subject-level bootstrap CIs.}
   \label{fig:p05_subspace}
-\end{figure}
-}{}
+\end{figure*}
 
 \section{Conclusion}
 Both full-dimensional ($d=2080$) and PCA-subspace ($d_{\text{sub}} \in \{8,16,32,64\}$) per-trial local DP in the Log-Euclidean tangent space fail to open a viable privacy--utility window on 64-channel MI EEG. The failure stems from three coupled factors: $\sqrt{d}$ noise scaling, compact concentration of biometric variance in top principal components, and $\sqrt{K}$ noise reduction under multi-trial fusion. Meaningful formal privacy for Riemannian EEG requires moving from per-trial local DP to subject-level aggregated releases.
+
+\bibliographystyle{IEEEtran}
+\bibliography{IEEEabrv,references}
 
 \end{document}
