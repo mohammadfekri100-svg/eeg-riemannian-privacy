@@ -73,7 +73,7 @@ Following a critical review of `P01`–`P03`, three methodological caveats are e
 3. **Evaluation Gaps to Close in `P04`:** Current pilots use a single split (`seed=42`), linear LDA attackers only, and a weak MI baseline (`Log-Cov LDA ~66%`).
 
 **Planned Next Step (`P04` — Path A):**
-After running `D01` (P02 `alpha/eps` sweep + P03 eigenspectrum), pivot to **Feature-Space Riemannian Differential Privacy (Path A)** with explicit **user-level** privacy accounting, norm clipping before the log-map, composition across `K` trials, stronger utility (`EEGNet` + `Log-Cov LDA`), and non-linear attackers (`MLP` / `kNN`).
+After running `D01` (P02 `alpha/eps` sweep + P03 eigenspectrum), pivot to **Feature-Space Riemannian Differential Privacy (Path A)** with explicit **user-level** privacy accounting, norm clipping before the log-map, `K`-trial group privacy, stronger utility (`EEGNet` + `Log-Cov LDA`), and non-linear attackers (`MLP` / `kNN`).
 
 #### `D01` Diagnostic Results (`Completed`)
 - **Results:** `results/diag_01_p02_p03_checks.json`
@@ -88,7 +88,7 @@ After running `D01` (P02 `alpha/eps` sweep + P03 eigenspectrum), pivot to **Feat
 - **Results (pending):** `results/pilot_04_riemannian_dp.json`
 - **Mechanism & Accounting:**
   - **Privacy Unit:** Replace-one-trial with L2 norm clipping to radius $R$ (50th percentile of train EA tangent norms), sensitivity $\Delta = 2R$.
-  - **Calibration:** Exact **Analytic Gaussian Mechanism** (Balle & Wang) for $arepsilon \in \{1, 2, 4, 8, 16, 32, \infty\}$ at $\delta = 10^{-5}$, plus exact $K$-trial composition via $\mu$-GDP ($K \in \{1, 3, 10\}$).
+  - **Calibration:** Exact **Analytic Gaussian Mechanism** (Balle & Wang) for $\varepsilon \in \{1, 2, 4, 8, 16, 32, \infty\}$ at $\delta = 10^{-5}$, plus exact $K$-trial group privacy via $\mu$-GDP ($K \in \{1, 3, 10\}$).
   - **Adaptive Attackers:** `Cov-LDA`, `MLP (256)`, `1-NN` (on PCA-256), and oracle-linked `Cov-LDA Fusion-10`.
   - **Baseline:** `MatchedIsoTime` (time-domain isotropic Gaussian noise matched to equal relative tangent distortion).
 - **Explicit Caveats:** EA matrices and clipping radius $R$ are fit on data (conditional guarantee); fixed trial split (`seed=42`), with multi-seed runs (`42, 123, 456`) varying noise and classifier initialization.
