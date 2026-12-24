@@ -16,11 +16,11 @@
 \node[box, right=of ea] (tan) {Log-Euclidean Map\\$z_k = \phi(\log P_k) \in \mathbb{R}^{2080}$};
 
 \node[dpbox, right=8mm of tan] (proj) {Subspace Projection\\$U^\top z_k \in \mathbb{R}^{d_{\mathrm{sub}}}$\\{\scriptsize (P04: $d{=}2080$, P05: $8\text{--}64$)}};
-\node[dpbox, right=of proj] (clip) {$L_2$ Clipping\\$\tilde{z}_k = \Pi_R(\cdot)$\\{\scriptsize ($\Delta_1 = 2R$)}};
-\node[dpbox, right=of clip] (dp) {Analytic Gaussian DP\\$\hat{z}_k = \tilde{z}_k + \mathcal{N}(0, \sigma^2 I)$\\{\scriptsize ($\mu\text{-GDP}$, $\delta=10^{-5}$)}};
+\node[dpbox, right=of proj] (clip) {$L_2$ Clipping\\$\tilde{z}_k = \Pi_R(\cdot)$\\{\scriptsize ($\Delta_1 \le 2R$)}};
+\node[dpbox, right=of clip] (dp) {Analytic Gaussian DP\\$\hat{z}_k = \tilde{z}_k + \mathcal{N}(0, \sigma^2 I)$\\{\scriptsize ($\mu_{\mathrm{bound}} = 2R/\sigma$, $\delta=10^{-5}$)}};
 
-\node[utilbox, right=9mm of dp, yshift=7.5mm] (mi) {\textbf{Utility (MI Decoding)}\\Single-Trial Log-Cov LDA\\{\scriptsize No averaging gain; noise $\propto \sigma\sqrt{d}/R$}};
-\node[advbox, right=9mm of dp, yshift=-7.5mm] (adv) {\textbf{Adaptive Threat Model}\\Cov-LDA / MLP / 1-NN + \textbf{Fusion-$K$}\\{\scriptsize Noise norm reduced by $\sqrt{K}$ (Prop.~\ref{prop:snr})}};
+\node[utilbox, right=9mm of dp, yshift=7.5mm] (mi) {\textbf{Utility (MI Decoding)}\\Single-Trial Log-Cov LDA\\{\scriptsize Post-processing ($\mu_1$); no avg.\ gain}};
+\node[advbox, right=9mm of dp, yshift=-7.5mm] (adv) {\textbf{Adaptive Threat Model}\\Single-Trial ($\mu_1$) vs.\ \textbf{Fusion-$K$}\\{\scriptsize Group privacy $\mu_K=\sqrt{K}\mu_{\mathrm{bound}}$ (Thm.~\ref{thm:gdp}--\ref{thm:tradeoff})}};
 
 \draw[arr] (eeg) -- (ea);
 \draw[arr] (ea) -- (tan);
@@ -31,13 +31,13 @@
 \draw[arr] (dp.east) -- ++(3.5mm,0) |- (adv.west);
 
 \begin{scope}[on background layer]
-  \node[draw=black!35, dashed, rounded corners=4pt, inner sep=4pt, fit=(eeg)(ea)(tan), label={[font=\scriptsize\bfseries]above:1. Riemannian Representation (Non-DP)}] {};
-  \node[draw=blue!45, dashed, rounded corners=4pt, inner sep=4pt, fit=(proj)(clip)(dp), label={[font=\scriptsize\bfseries, text=blue!70!black]above:2. Per-Trial Local DP Mechanism}] {};
-  \node[draw=black!35, dashed, rounded corners=4pt, inner sep=4pt, fit=(mi)(adv), label={[font=\scriptsize\bfseries]above:3. Evaluation (Post-Processing)}] {};
+  \node[draw=black!35, dashed, rounded corners=4pt, inner sep=4pt, fit=(eeg)(ea)(tan), label={[font=\scriptsize\bfseries]above:1. Fixed Conditioning Stage $(W_{\mathrm{EA}}, U, R)$}] {};
+  \node[draw=blue!45, dashed, rounded corners=4pt, inner sep=4pt, fit=(proj)(clip)(dp), label={[font=\scriptsize\bfseries, text=blue!70!black]above:2. Per-Trial Local DP Release}] {};
+  \node[draw=black!35, dashed, rounded corners=4pt, inner sep=4pt, fit=(mi)(adv), label={[font=\scriptsize\bfseries]above:3. Post-Processing \& $K$-Trial Group Composition}] {};
 \end{scope}
 
 \end{tikzpicture}%
 }
-\caption{System and threat model for per-trial Riemannian tangent-space Differential Privacy (P04--P05). Formal $(\varepsilon,\delta)$ guarantees are conditional on fixed non-DP alignment and projection $(W_{\mathrm{EA}}, U, R)$ and inherit post-processing immunity against adaptive single-trial and $K$-trial fusion attackers.}
+\caption{System and threat model for per-trial Riemannian tangent-space DP (P04--P05). Formal guarantees are conditional on fixed non-DP $(W_{\mathrm{EA}}, U, R)$: single-trial outputs satisfy $\mu_{\mathrm{bound}}$-GDP, whereas $K$-trial fusion attackers observe $K$ releases governed by group privacy $\mu_K = \sqrt{K}\mu_{\mathrm{bound}}$ and gain a $K\times$ power SNR advantage (Theorem~\ref{thm:tradeoff}).}
 \label{fig:pipeline}
 \end{figure*}
