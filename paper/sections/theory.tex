@@ -1,0 +1,51 @@
+\section{Theoretical Analysis}
+\label{sec:theory}
+
+Let $\mathcal{S}_{++}^C$ denote the manifold of $C \times C$ symmetric positive definite (SPD) matrices, equipped with the Log-Euclidean metric $d_{\mathrm{LE}}(P_1, P_2) = \|\log(P_1) - \log(P_2)\|_F$. Define the half-vectorization map $\phi: \mathcal{S}^C \to \mathbb{R}^d$, $d = C(C+1)/2$, stacking diagonal entries with weight $1$ and strictly upper-triangular entries with weight $\sqrt{2}$.
+
+\begin{proposition}[Log-Euclidean Isometry and $L_2$-Clipped Sensitivity]
+\label{prop:sensitivity}
+For any $P_1, P_2 \in \mathcal{S}_{++}^C$, $\|\phi(\log P_1) - \phi(\log P_2)\|_2 = d_{\mathrm{LE}}(P_1, P_2)$. Let $U \in \mathbb{R}^{d \times d_{\mathrm{sub}}}$ have orthonormal columns ($U^\top U = I_{d_{\mathrm{sub}}}$, with $U = I_d$ in full space), and define the clipped representation $\tilde{z} = \Pi_R(U^\top \phi(\log P))$, where $\Pi_R(v) = v \cdot \min(1, R/\|v\|_2)$. Then:
+\begin{enumerate}
+  \item Under \emph{replace-one-trial} adjacency, the $L_2$ sensitivity of a single released trial is $\Delta_1 = \sup_{P, P'} \|\tilde{z} - \tilde{z}'\|_2 \le 2R$.
+  \item Under \emph{$K$-trial group adjacency} (simultaneous replacement of $K$ trials from one subject), the concatenated release $\tilde{Z}_K = (\tilde{z}_1, \dots, \tilde{z}_K) \in \mathbb{R}^{K d_{\mathrm{sub}}}$ has $L_2$ sensitivity $\Delta_K \le 2R\sqrt{K}$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+By symmetry of $A = \log P_1 - \log P_2$, $\|A\|_F^2 = \sum_i A_{ii}^2 + 2\sum_{i<j} A_{ij}^2 = \|\phi(A)\|_2^2$, establishing the isometry. Since $\|\tilde{z}\|_2 \le R$ for every trial, the triangle inequality yields $\|\tilde{z} - \tilde{z}'\|_2 \le \|\tilde{z}\|_2 + \|\tilde{z}'\|_2 \le 2R$. For $K$ simultaneously replaced trials,
+\[
+  \|\tilde{Z}_K - \tilde{Z}'_K\|_2 = \left(\sum_{k=1}^K \|\tilde{z}_k - \tilde{z}'_k\|_2^2\right)^{1/2} \le \left(K(2R)^2\right)^{1/2} = 2R\sqrt{K}. \qedhere
+\]
+\end{proof}
+
+\begin{theorem}[Exact $\mu$-GDP Calibration and Post-Processing Immunity]
+\label{thm:gdp}
+Conditioned on fixed alignment matrices and projection $U$, releasing $\hat{z} = \tilde{z} + w$ with $w \sim \mathcal{N}(0, \sigma^2 I_{d_{\mathrm{sub}}})$ satisfies $\mu$-Gaussian Differential Privacy with $\mu = \Delta_1 / \sigma$, and is tightly $(\varepsilon, \delta)$-DP if and only if
+\[
+  \delta(\varepsilon, \mu) \triangleq \Phi\!\left(-\frac{\varepsilon}{\mu} + \frac{\mu}{2}\right) - e^\varepsilon \Phi\!\left(-\frac{\varepsilon}{\mu} - \frac{\mu}{2}\right) \le \delta,
+\]
+where $\Phi$ is the standard normal CDF. Under $K$-trial group adjacency, the mechanism satisfies $\mu_K$-GDP with $\mu_K = \sqrt{K}\,\Delta_1 / \sigma$. Moreover, any adaptive attacker (including Cov-LDA, MLP, 1-NN, or $K$-trial fusion) trained solely on noisy releases inherits the exact same $(\varepsilon, \delta)$ guarantee.
+\end{theorem}
+\begin{proof}
+By the Analytic Gaussian Mechanism (Balle \& Wang, 2018) and $\mu$-GDP characterization (Dong et al., 2022), distinguishing $\mathcal{N}(\tilde{z}, \sigma^2 I)$ from $\mathcal{N}(\tilde{z}', \sigma^2 I)$ at $\|\tilde{z}-\tilde{z}'\|_2 \le \Delta_1$ reduces by rotational invariance to the 1D Neyman--Pearson test between $\mathcal{N}(0,1)$ and $\mathcal{N}(\mu,1)$, whose exact hockey-stick divergence is $\delta(\varepsilon,\mu)$. Replacing $\Delta_1$ by $\Delta_K = \sqrt{K}\Delta_1$ from Proposition~\ref{prop:sensitivity} yields $\mu_K = \sqrt{K}\mu$. Post-processing immunity follows immediately because any randomized algorithm $\mathcal{A}(\hat{z})$ cannot increase the hockey-stick divergence.
+\end{proof}
+
+\begin{proposition}[Dimensionality Scaling and Multi-Trial Fusion SNR Gain]
+\label{prop:snr}
+Suppose a subject's clipped trial vectors decompose as $\tilde{z}_k = \mu_s + \eta_k$, where $\mu_s \in \mathbb{R}^{d_{\mathrm{sub}}}$ is a stable subject-specific brainprint offset and $\eta_k$ is zero-mean trial variability (carrying MI task signal). Under isotropic DP noise $w_k \stackrel{\text{i.i.d.}}{\sim} \mathcal{N}(0, \sigma^2 I_{d_{\mathrm{sub}}})$:
+\begin{enumerate}
+  \item For a single trial, $\mathbb{E}[\|w_k\|_2^2] = \sigma^2 d_{\mathrm{sub}}$, so the noise-to-clipping ratio scales as $\sqrt{\mathbb{E}[\|w_k\|_2^2]}/R = (\sigma/R)\sqrt{d_{\mathrm{sub}}}$.
+  \item Averaging $K$ trials from subject $s$ gives $\bar{z}_K = \mu_s + \bar{\eta}_K + \bar{w}_K$ with $\mathbb{E}[\|\bar{w}_K\|_2^2] = \sigma^2 d_{\mathrm{sub}} / K$, increasing the subject-offset SNR by a factor of $K$ (noise norm reduced by $\sqrt{K}$), whereas single-trial MI decoding receives no averaging gain.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Since $w_k \sim \mathcal{N}(0, \sigma^2 I_{d_{\mathrm{sub}}})$, $\|w_k\|_2^2/\sigma^2 \sim \chi^2_{d_{\mathrm{sub}}}$, giving $\mathbb{E}[\|w_k\|_2^2] = \sigma^2 d_{\mathrm{sub}}$. By independence across trials, $\bar{w}_K = \frac{1}{K}\sum_{k=1}^K w_k \sim \mathcal{N}(0, (\sigma^2/K) I_{d_{\mathrm{sub}}})$, hence $\mathbb{E}[\|\bar{w}_K\|_2^2] = \sigma^2 d_{\mathrm{sub}}/K$, while $\mu_s$ is invariant under averaging.
+\end{proof}
+
+\begin{proposition}[Rank Deficiency of Narrow-Band EEG Covariances]
+\label{prop:rank}
+Let $X \in \mathbb{R}^{C \times T}$ be a real EEG epoch of duration $T_{\mathrm{sec}}$ band-pass filtered to bandwidth $B\,\mathrm{Hz}$. By the Slepian--Pollak time--bandwidth theorem, the effective number of real degrees of freedom per epoch is bounded by $n_{\mathrm{dof}} \approx 2 B T_{\mathrm{sec}}$. Consequently, whenever $2 B T_{\mathrm{sec}} < C$, the sample covariance $\hat{\Sigma} = \frac{1}{T} X X^\top$ is intrinsically rank-deficient ($\mathrm{rank}_{\mathrm{eff}}(\hat{\Sigma}) \le 2 B T_{\mathrm{sec}} < C$), causing $\log(\hat{\Sigma})$ to be dominated by regularization eigenvalues.
+\end{proposition}
+\begin{proof}
+A real signal supported on $[0, T_{\mathrm{sec}}]$ with frequency support of total two-sided measure $2B$ lies approximately in the span of the first $\lceil 2 B T_{\mathrm{sec}} \rceil$ prolate spheroidal wave functions. Hence the rows of $X$ reside near a subspace of dimension at most $\approx 2 B T_{\mathrm{sec}}$, bounding the effective rank of $\hat{\Sigma} = \frac{1}{T}XX^\top$. For $C=64$, $T_{\mathrm{sec}}=4\,\mathrm{s}$, and $B=4\,\mathrm{Hz}$ ($8$--$12\,\mathrm{Hz}$), $2 B T_{\mathrm{sec}} = 32 < 64$ (empirically $r_{\mathrm{eff}} = 20.1$ in D01).
+\end{proof}
