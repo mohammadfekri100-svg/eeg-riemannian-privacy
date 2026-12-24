@@ -1,0 +1,68 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+\graphicspath{{../figures/}}
+
+\title{Asymmetric Privacy--Utility Collapse of Riemannian Tangent-Space Differential Privacy for Motor-Imagery EEG}
+\author{Mohammad Reza Fekri}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Covariance-based Riemannian representations preserve strong biometric signatures in electroencephalography (EEG) even after Euclidean Alignment (EA). We audit deterministic tangent-space defenses (low-rank identity projection, broadband geodesic shrinkage, and multi-band FFT shrinkage) and evaluate clipped Log-Euclidean tangent-space Differential Privacy (DP) using the exact Analytic Gaussian Mechanism and $\mu$-GDP composition on PhysioNet EEGMMIDB ($N=106$, $d=2080$). Deterministic shrinkage proves brittle---even $1\%$ residual variance restores $\sim 95\%$ re-identification---while narrow-band 4\,s covariances are intrinsically rank-deficient (effective rank $20.1/64$). Under full-dimensional tangent-space DP, we observe an asymmetric privacy--utility collapse: at meaningful budgets ($\varepsilon \le 64$, $\delta=10^{-5}$), both motor-imagery (MI) utility and all adaptive attackers collapse to chance; as noise decreases ($\varepsilon \in \{128, 256, 512\}$), 10-trial fusion re-identification rebounds to $69.8 \pm 4.7\%$ while MI remains near chance ($53.7 \pm 0.4\%$).
+\end{abstract}
+
+\section{Introduction}
+Riemannian covariance features on the symmetric positive definite (SPD) manifold are widely used in motor-imagery (MI) brain--computer interfaces (BCIs), yet they expose persistent subject-specific brainprints. Following our prior empirical audit, this paper investigates whether post-hoc covariance shrinkage or formal Differential Privacy (DP) in the Log-Euclidean tangent space can suppress adaptive re-identification without destroying MI utility.
+
+\section{Methods and Privacy Accounting}
+\subsection{Data, Alignment, and Tangent Representation}
+On PhysioNet EEGMMIDB ($N=106$ subjects, $C=64$ channels, $T=640$ samples at $160\,\mathrm{Hz}$), we apply subject-specific Euclidean Alignment (EA) and map each regularized trial covariance to its $d = C(C+1)/2 = 2080$-dimensional Log-Euclidean tangent vector $z \in \mathbb{R}^{2080}$.
+
+\subsection{Clipped Tangent-Space Analytic Gaussian Mechanism}
+Each tangent vector is clipped to $L_2$ radius $R$ (50th percentile of training norms, $R=8.933$), bounding the replace-one-trial sensitivity by $\Delta = 2R = 17.866$. Independent Gaussian noise $\mathcal{N}(0, \sigma^2 I_d)$ is calibrated via the exact Analytic Gaussian Mechanism (Balle \& Wang) at $\delta = 10^{-5}$. Under $K$-trial fusion, $K$-fold composition follows $\mu$-GDP with $\mu = \sqrt{K}\Delta/\sigma$, yielding exact composed budgets $\varepsilon_K$ (Table~\ref{tab:p04_accounting}). By post-processing immunity, any adaptive attacker trained on defended features inherits the same $(\varepsilon_K, \delta)$ guarantee.
+
+\subsection{Explicit Scope and Caveats}
+The privacy unit is \emph{replace-one-trial} ($K$ released trials), not subject-level identity protection. Furthermore, EA whitening matrices are fitted on subject data and $R$ is selected from training data; thus the DP guarantee is conditional on fixed EA and $R$. Reported SDs across seeds $\{42, 123, 456\}$ reflect noise and classifier-initialization variability rather than subject-level confidence intervals.
+
+\section{Results}
+\subsection{Failure of Deterministic Shrinkage (P01--P03 and D01)}
+Low-rank tangent projection (P01) leaves both broadband and filter-bank covariance attackers at $100\%$. Broadband geodesic shrinkage (P02) exhibits a sharp numerical cliff at $\alpha=1.0$, where even $1\%$ residual variance ($1-\alpha=0.01$ or $\epsilon_{\text{reg}}=10^{-2}$) restores Cov-LDA to $\sim 95\%$ while FB-Cov remains at $99.81\%$. Multi-band 7-band FFT shrinkage (P03) collapses MI to $49.91\%$ because narrow-band ($8$--$12\,\mathrm{Hz}$) 4\,s covariances are rank-deficient (spectral effective rank $20.1/64$, matching $2BT=32<64$).
+
+\subsection{Tangent-Space DP vs.\ Matched Isotropic Noise (P04)}
+Table~\ref{tab:p04_main} and Fig.~\ref{fig:p04_privacy_utility} summarize the 3-seed P04 sweep. Clipping alone ($\varepsilon=\infty$) preserves EA performance ($\mathrm{MI}=66.6\%$, $\mathrm{Cov\text{-}LDA}=97.0\%$, $\mathrm{Fusion\text{-}10}=100.0\%$). Because the expected noise norm scales as $\sigma\sqrt{d}/R$ with $\sqrt{2080}\approx 45.6$ (Fig.~\ref{fig:p04_noise_comp}), all metrics collapse to chance for $\varepsilon \le 64$. At $\varepsilon=512$, Fusion-10 re-identification rebounds to $69.8 \pm 4.7\%$ while MI remains at $53.7 \pm 0.4\%$. Across all pilots (Fig.~\ref{fig:p04_pareto}), no safe operating window emerges in full $d=2080$ tangent space.
+
+\input{../tables/table1_p04_main.tex}
+\input{../tables/table2_privacy_accounting.tex}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{fig1_privacy_utility_p04.pdf}
+  \caption{Asymmetric privacy--utility collapse in full tangent space ($d=2080$, mean $\pm$ SD over 3 seeds).}
+  \label{fig:p04_privacy_utility}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{fig2_noise_and_composition.pdf}
+  \caption{(a) Curse of dimensionality ($\sigma\sqrt{d}/R$ vs.\ $\varepsilon$); (b) exact $\mu$-GDP privacy degradation under $K$-trial fusion.}
+  \label{fig:p04_noise_comp}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.85\linewidth]{fig3_pareto_p02_p03_p04.pdf}
+  \caption{Privacy--utility trade-off across P02--P04 showing the absence of a safe operating window.}
+  \label{fig:p04_pareto}
+\end{figure}
+
+\section{Conclusion}
+Full-dimensional Riemannian tangent-space DP fails to open a viable privacy--utility operating window on 64-channel MI EEG due to $\sqrt{d}$ noise scaling and rapid multi-trial fusion recovery. Future work (P05) will test low-dimensional subspace DP ($d_{\text{sub}} \ll 2080$) and subject-level bootstrap confidence intervals.
+
+\end{document}
