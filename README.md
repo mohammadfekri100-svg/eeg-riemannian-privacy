@@ -111,3 +111,28 @@ After running `D01` (P02 `alpha/eps` sweep + P03 eigenspectrum), pivot to **Feat
 - **Calibrated Claims:** Reframed Fusion-10 recovery ($69.8\%$) vs. single-trial MI ($53.7\%$) at $\varepsilon=512$ as a $\sqrt{K}$ averaging effect under a per-trial privacy unit, and scoped the negative result strictly to full-dimensional ($d=2080$) per-trial local DP.
 - **Explicit Caveats:** Highlighted identity-conditioned non-DP `EA`, non-DP `R`, weak `Log-Cov LDA` MI baseline ($66.6\%$), and fixed-split seed SD (subject-level bootstrap planned in `P05`).
 - **Next Step (`P05`):** Pivot to low-dimensional subspace DP ($d_{\text{sub}} \in \{8,16,32,64\}$), subject-level aggregation, per-subject bootstrap CIs, and empirical DP distinguishing sanity check.
+
+## Pilot 06 (P06): Subject-Level Aggregation (Local Block-Avg DP vs. Central Subject-Level DP)
+
+Evaluated on PhysioNet EEGMMIDB (`N=106`, `4748` trials, 5-fold subject-disjoint CV, 3 seeds, `delta=1e-5`, Analytic Gaussian `mu`-GDP). Raw results are stored in `results/pilot_06_subject_dp.json`.
+
+### Part A: Local Block-Average DP (`n in {5, 10}`, sensitivity `2R_n`)
+Even after averaging `n=5` or `n=10` trials per block, local sensitivity remains `2R_n`, collapsing block-level MI to chance (`48.4%–52.5%`) for all `eps <= 32` (vs. `57.8%` unperturbed at `d=64`).
+
+| `d_sub` | Block `n` | `eps = 4` | `eps = 16` | `eps = 32` | `eps = inf` (No Noise) |
+| :---: | :---: | :---: | :---: | :---: | :---: |
+| 16 | 5 | 51.7 ± 1.0% | 52.0 ± 1.3% | 51.5 ± 1.9% | 53.0 ± 0.8% |
+| 16 | 10 | 49.4 ± 1.8% | 50.5 ± 1.7% | 50.0 ± 2.0% | 52.8 ± 0.6% |
+| 32 | 5 | 49.1 ± 2.0% | 49.5 ± 2.6% | 50.2 ± 2.4% | 53.4 ± 0.6% |
+| 32 | 10 | 52.5 ± 0.6% | 52.2 ± 1.6% | 52.2 ± 2.1% | 53.9 ± 0.4% |
+| 64 | 5 | 50.6 ± 1.8% | 49.7 ± 1.5% | 49.9 ± 2.0% | 57.8 ± 0.6% |
+| 64 | 10 | 49.4 ± 3.7% | 49.3 ± 3.9% | 48.4 ± 4.1% | 57.8 ± 0.4% |
+
+### Part B: Central Subject-Level DP (Population Prototype, sensitivity `2R_g / N_train`)
+Shifting to central subject-level aggregation eliminates the noise collapse: at `d=64`, single-trial MI retains ~99% of its unperturbed prototype baseline (`54.2%`) at strong subject-level budgets (`53.5%` at `eps=4`, `53.8%` at `eps=8`).
+
+| `d_sub` | `eps = 0.5` | `eps = 1` | `eps = 2` | `eps = 4` | `eps = 8` | `eps = 16` | `eps = inf` |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| 16 | 50.6 ± 0.4% | 50.7 ± 0.4% | 51.4 ± 0.9% | 52.0 ± 0.6% | 52.2 ± 0.1% | 52.5 ± 0.3% | 52.3 ± 0.5% |
+| 32 | 50.5 ± 0.7% | 51.0 ± 0.7% | 51.5 ± 0.7% | 52.0 ± 0.9% | 52.1 ± 0.7% | 52.2 ± 0.8% | 52.4 ± 0.3% |
+| 64 | 50.8 ± 0.9% | 51.7 ± 1.0% | 52.5 ± 0.8% | 53.5 ± 1.1% | 53.8 ± 0.9% | 54.1 ± 0.4% | 54.2 ± 0.9% |
