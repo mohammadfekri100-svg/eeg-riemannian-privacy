@@ -105,3 +105,9 @@ After running `D01` (P02 `alpha/eps` sweep + P03 eigenspectrum), pivot to **Feat
 | `MatchedIsoTime` *(match=False)* | 8 | — | 51.7% | 1.5% | 0.8% | 1.0% | 0.9% |
 
 - **Takeaways:** Clipping alone (`eps=inf`) matches `EA` (`MI=66.6%`, `Cov-LDA=97.0%`). At `eps=8`, high dimensionality (`d=2080`) drives `noise/R = 54.75`, collapsing both MI and all attackers to chance; `MatchedIsoTime` saturates (`ok=False`). Full 3-seed sweep expanded to `eps in {1..512, inf}` to capture the full transition curve.
+
+#### `P04` Accounting & Manuscript Revision (`Completed`)
+- **Accounting Fix (`tables/table2_privacy_accounting.tex`, `paper/main.tex`):** Clarified that under *replace-one-trial* DP, releasing $K$ distinct trials obeys parallel composition (not $K$-fold composition); re-labeled $\varepsilon_K$ as exact **$K$-trial group privacy** ($\varepsilon^{\text{grp}}_K$, $\Delta_K=\sqrt{K}\Delta$) for simultaneous replacement of $K$ trials from one subject.
+- **Calibrated Claims:** Reframed Fusion-10 recovery ($69.8\%$) vs. single-trial MI ($53.7\%$) at $\varepsilon=512$ as a $\sqrt{K}$ averaging effect under a per-trial privacy unit, and scoped the negative result strictly to full-dimensional ($d=2080$) per-trial local DP.
+- **Explicit Caveats:** Highlighted identity-conditioned non-DP `EA`, non-DP `R`, weak `Log-Cov LDA` MI baseline ($66.6\%$), and fixed-split seed SD (subject-level bootstrap planned in `P05`).
+- **Next Step (`P05`):** Pivot to low-dimensional subspace DP ($d_{\text{sub}} \in \{8,16,32,64\}$), subject-level aggregation, per-subject bootstrap CIs, and empirical DP distinguishing sanity check.
