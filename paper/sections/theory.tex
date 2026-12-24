@@ -13,9 +13,11 @@ For any $P_1, P_2 \in \mathcal{S}_{++}^C$, $\|\phi(\log P_1) - \phi(\log P_2)\|_
 \end{proposition}
 \begin{proof}
 By symmetry of $A = \log P_1 - \log P_2$, $\|A\|_F^2 = \sum_i A_{ii}^2 + 2\sum_{i<j} A_{ij}^2 = \|\phi(A)\|_2^2$, establishing the isometry. Since $\|\tilde{z}\|_2 \le R$ for every trial, the triangle inequality yields $\|\tilde{z} - \tilde{z}'\|_2 \le \|\tilde{z}\|_2 + \|\tilde{z}'\|_2 \le 2R$. For $K$ simultaneously replaced trials,
-\[
-  \|\tilde{Z}_K - \tilde{Z}'_K\|_2 = \left(\sum_{k=1}^K \|\tilde{z}_k - \tilde{z}'_k\|_2^2\right)^{1/2} \le \left(K(2R)^2\right)^{1/2} = 2R\sqrt{K}. \qedhere
-\]
+\begin{align*}
+  \|\tilde{Z}_K - \tilde{Z}'_K\|_2
+  &= \left(\sum_{k=1}^K \|\tilde{z}_k - \tilde{z}'_k\|_2^2\right)^{1/2} \\
+  &\le \left(K(2R)^2\right)^{1/2} = 2R\sqrt{K}. \qedhere
+\end{align*}
 \end{proof}
 
 \begin{theorem}[Exact $\mu$-GDP Calibration and Post-Processing Immunity]
@@ -27,7 +29,7 @@ Conditioned on fixed alignment matrices and projection $U$, releasing $\hat{z} =
 where $\Phi$ is the standard normal CDF. Under $K$-trial group adjacency, the mechanism satisfies $\mu_K$-GDP with $\mu_K = \sqrt{K}\,\Delta_1 / \sigma$. Moreover, any adaptive attacker (including Cov-LDA, MLP, 1-NN, or $K$-trial fusion) trained solely on noisy releases inherits the exact same $(\varepsilon, \delta)$ guarantee.
 \end{theorem}
 \begin{proof}
-By the Analytic Gaussian Mechanism (Balle \& Wang, 2018) and $\mu$-GDP characterization (Dong et al., 2022), distinguishing $\mathcal{N}(\tilde{z}, \sigma^2 I)$ from $\mathcal{N}(\tilde{z}', \sigma^2 I)$ at $\|\tilde{z}-\tilde{z}'\|_2 \le \Delta_1$ reduces by rotational invariance to the 1D Neyman--Pearson test between $\mathcal{N}(0,1)$ and $\mathcal{N}(\mu,1)$, whose exact hockey-stick divergence is $\delta(\varepsilon,\mu)$. Replacing $\Delta_1$ by $\Delta_K = \sqrt{K}\Delta_1$ from Proposition~\ref{prop:sensitivity} yields $\mu_K = \sqrt{K}\mu$. Post-processing immunity follows immediately because any randomized algorithm $\mathcal{A}(\hat{z})$ cannot increase the hockey-stick divergence.
+By the Analytic Gaussian Mechanism~\cite{balle2018analytic} and $\mu$-GDP characterization~\cite{dong2022gaussian}, distinguishing $\mathcal{N}(\tilde{z}, \sigma^2 I)$ from $\mathcal{N}(\tilde{z}', \sigma^2 I)$ at $\|\tilde{z}-\tilde{z}'\|_2 \le \Delta_1$ reduces by rotational invariance to the 1D Neyman--Pearson test between $\mathcal{N}(0,1)$ and $\mathcal{N}(\mu,1)$, whose exact hockey-stick divergence is $\delta(\varepsilon,\mu)$. Replacing $\Delta_1$ by $\Delta_K = \sqrt{K}\Delta_1$ from Proposition~\ref{prop:sensitivity} yields $\mu_K = \sqrt{K}\mu$. Post-processing immunity follows immediately because any randomized algorithm $\mathcal{A}(\hat{z})$ cannot increase the hockey-stick divergence~\cite{dwork2014algorithmic}.
 \end{proof}
 
 \begin{proposition}[Dimensionality Scaling and Multi-Trial Fusion SNR Gain]
@@ -44,7 +46,7 @@ Since $w_k \sim \mathcal{N}(0, \sigma^2 I_{d_{\mathrm{sub}}})$, $\|w_k\|_2^2/\si
 
 \begin{proposition}[Rank Deficiency of Narrow-Band EEG Covariances]
 \label{prop:rank}
-Let $X \in \mathbb{R}^{C \times T}$ be a real EEG epoch of duration $T_{\mathrm{sec}}$ band-pass filtered to bandwidth $B\,\mathrm{Hz}$. By a heuristic Slepian--Pollak time--bandwidth approximation, the effective number of real degrees of freedom per epoch is approximately $n_{\mathrm{dof}} \approx 2 B T_{\mathrm{sec}}$. Consequently, whenever $2 B T_{\mathrm{sec}} < C$, the sample covariance $\hat{\Sigma} = \frac{1}{T} X X^\top$ is approximately rank-deficient ($\mathrm{rank}_{\mathrm{eff}}(\hat{\Sigma}) \lesssim 2 B T_{\mathrm{sec}} < C$), causing $\log(\hat{\Sigma})$ to be heavily influenced by regularization eigenvalues.
+Let $X \in \mathbb{R}^{C \times T}$ be a real EEG epoch of duration $T_{\mathrm{sec}}$ band-pass filtered to bandwidth $B\,\mathrm{Hz}$. By a heuristic Slepian--Pollak time--bandwidth approximation~\cite{slepian1961prolate}, the effective number of real degrees of freedom per epoch is approximately $n_{\mathrm{dof}} \approx 2 B T_{\mathrm{sec}}$. Consequently, whenever $2 B T_{\mathrm{sec}} < C$, the sample covariance $\hat{\Sigma} = \frac{1}{T} X X^\top$ is approximately rank-deficient ($\mathrm{rank}_{\mathrm{eff}}(\hat{\Sigma}) \lesssim 2 B T_{\mathrm{sec}} < C$), causing $\log(\hat{\Sigma})$ to be heavily influenced by regularization eigenvalues.
 \end{proposition}
 \begin{proof}
 A real signal supported on $[0, T_{\mathrm{sec}}]$ with frequency support of total two-sided measure $2B$ lies approximately in the span of the first $\lceil 2 B T_{\mathrm{sec}} \rceil$ prolate spheroidal wave functions. Hence the rows of $X$ reside near a subspace of dimension at most $\approx 2 B T_{\mathrm{sec}}$, bounding the effective rank of $\hat{\Sigma} = \frac{1}{T}XX^\top$. For $C=64$, $T_{\mathrm{sec}}=4\,\mathrm{s}$, and $B=4\,\mathrm{Hz}$ ($8$--$12\,\mathrm{Hz}$), $2 B T_{\mathrm{sec}} = 32 < 64$ (empirically $r_{\mathrm{eff}} = 20.1$ in D01).
