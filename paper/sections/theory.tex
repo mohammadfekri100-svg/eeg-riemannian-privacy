@@ -38,6 +38,19 @@ Conditioned on fixed $(W_{\mathrm{EA}}, U, R)$ (i.e., \emph{Conditional Feature-
 By the Analytic Gaussian Mechanism~\cite{balle2018analytic} and $\mu$-GDP~\cite{dong2022gaussian}, calibrating to the upper bound $2R \ge \Delta_1$ ensures $\mu_1 \le \mu_{\mathrm{bound}}$ with exact conversion $\delta(\varepsilon,\mu_{\mathrm{bound}})$. For $K$ independent trial releases, isotropic noise covariance $\sigma^2 I_{K d_{\mathrm{sub}}}$ combined with $\Delta_K \le 2R\sqrt{K}$ (Proposition~\ref{prop:sensitivity}) yields $\mu_K = \sqrt{K}\,\mu_{\mathrm{bound}}$. Post-processing immunity~\cite{dwork2014algorithmic} applies to each respective release unit.
 \end{proof}
 
+
+\begin{corollary}[Model-Agnostic Local-DP Utility Ceiling]
+\label{cor:ceiling}
+Under any single-trial local $\mu$-GDP mechanism with replace-one-trial adjacency, any two trials—including trials from opposite MI classes—are $\mu$-indistinguishable. By the Neyman--Pearson trade-off function $T(\mathcal{N}(0,1),\mathcal{N}(\mu,1))(\alpha) = \Phi(\Phi^{-1}(1-\alpha)-\mu)$~\cite{dong2022gaussian}, the classification accuracy of \emph{any} (possibly nonlinear or deep) single-trial decoder on a balanced binary MI task is strictly bounded by
+\[
+  \mathrm{Acc}_{\mathrm{MI}} \le \Phi\!\left(\frac{\mu}{2}\right).
+\]
+At $\delta = 10^{-5}$, this imposes an information-theoretic ceiling of $55.1\%$ ($\varepsilon=1$), $59.9\%$ ($\varepsilon=2$), $68.2\%$ ($\varepsilon=4$), and $80.2\%$ ($\varepsilon=8$), independent of the feature geometry or classifier architecture.
+\end{corollary}
+\begin{proof}
+For balanced classes ($\pi_0 = \pi_1 = 1/2$), the minimum Bayes error over all decision rules on a single $\mu$-GDP release is achieved at equal Type~I and Type~II error $\alpha = \beta$ satisfying $\alpha \ge \Phi(\Phi^{-1}(1-\alpha)-\mu)$, which yields $\Phi^{-1}(1-\alpha) \le \mu/2$ and hence $\mathrm{Acc}_{\mathrm{MI}} = 1 - \alpha \le \Phi(\mu/2)$.
+\end{proof}
+
 \begin{theorem}[1D Projected Privacy--Utility Trade-Off Under Isotropic Per-Trial DP]
 \label{thm:tradeoff}
 Consider an additive post-clipping model $\tilde{z}_{s,k} = \mu_s + \tau_{y_k} + \eta_k$ in $\mathbb{R}^{d_{\mathrm{sub}}}$, where $\mu_s$ is the subject-specific biometric offset (pairwise separation $\delta_{\mathrm{ID}} = \|\mu_s - \mu_{s'}\|_2$ along unit direction $u_{\mathrm{ID}} = (\mu_s - \mu_{s'})/\delta_{\mathrm{ID}}$), $\tau_{y_k} \in \{\tau_0, \tau_1\}$ is the MI task component (separation $\delta_{\mathrm{MI}} = \|\tau_1 - \tau_0\|_2$ along $u_{\mathrm{MI}} = (\tau_1 - \tau_0)/\delta_{\mathrm{MI}}$), and $\eta_k$ is zero-mean trial variability with $\mathrm{Cov}(\eta_k) = \Sigma_\eta$ and uncorrelated across trials ($\mathrm{Cov}(\eta_i, \eta_j) = 0$ for $i \neq j$). Assume that each $K$-trial fusion block is class-balanced (or matched in class composition across subjects) so that $\frac{1}{K}\sum_{k=1}^K \tau_{y_k} = \bar{\tau}$ is constant across subjects. Under i.i.d.\ isotropic DP noise $w_k \sim \mathcal{N}(0, \sigma^2 I_{d_{\mathrm{sub}}})$:
