@@ -1,0 +1,22 @@
+\begin{table*}[t]
+\centering
+\footnotesize
+\caption{Task-Aware Orthonormal PLS vs.\ Unsupervised PCA Subspace DP (3 seeds, $\delta=10^{-5}$, resampled multi-$K$ fusion with 20 blocks/subject = 2,120 blocks). Even when task-aware projection boosts unperturbed MI to $67.3\%$ ($d=8$), isotropic per-trial DP collapses MI to chance while multi-trial fusion rises monotonically with $K$.}
+\label{tab:p07_task_aware}
+\begin{tabular}{lcccccccc}
+\toprule
+Subspace & $d_{\mathrm{sub}}$ & $\varepsilon$ & MI (\%) & LDA-1 (\%) & MLP-1 (\%) & 1-NN (\%) & Fus-5 (\%) & Fus-10 (\%) \\
+\midrule
+PCA & 8 & 16 & 49.9 & 4.8 & 2.9 & 1.9 & 15.1 & 22.5 \\
+PCA & 8 & 32 & 49.8 & 10.9 & 7.8 & 3.5 & 36.5 & 51.3 \\
+PCA & 8 & $\infty$ & 49.0 & 94.4 & 97.7 & 97.9 & 99.7 & 99.9 \\
+\midrule
+PLS (Task-Aware) & 8 & 16 & 49.6 & 4.2 & 2.8 & 1.9 & 11.0 & 16.5 \\
+PLS (Task-Aware) & 8 & 32 & 50.1 & 8.7 & 6.4 & 3.8 & 27.6 & 41.0 \\
+PLS (Task-Aware) & 8 & $\infty$ & 67.3 & 89.4 & 93.8 & 95.4 & 98.9 & 99.8 \\
+\midrule
+PLS (Task-Aware) & 16 & 32 & 50.5 & 11.1 & 7.9 & 3.5 & 37.9 & 54.6 \\
+PLS (Task-Aware) & 16 & $\infty$ & 64.1 & 98.2 & 99.2 & 99.2 & 100.0 & 100.0 \\
+\bottomrule
+\end{tabular}
+\end{table*}

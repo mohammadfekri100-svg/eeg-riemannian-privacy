@@ -1,0 +1,37 @@
+{
+  "status": "completed",
+  "meta": {
+    "n_subjects": 106,
+    "n_trials": 4748,
+    "delta": 1e-5,
+    "seeds": [42, 123, 456],
+    "fusion_blocks_per_subject": 20,
+    "split": "stratified_2_3_train_1_3_test"
+  },
+  "rows": [
+    {"mode": "pca", "dsub": 8,  "eps": 4.0,  "mi": 49.3, "lda1": 1.3,  "mlp1": 1.1,  "knn1": 1.1,  "fus3": 1.9,   "fus5": 2.6,   "fus10": 2.8},
+    {"mode": "pca", "dsub": 8,  "eps": 16.0, "mi": 49.9, "lda1": 4.8,  "mlp1": 2.9,  "knn1": 1.9,  "fus3": 9.9,   "fus5": 15.1,  "fus10": 22.5},
+    {"mode": "pca", "dsub": 8,  "eps": 32.0, "mi": 49.8, "lda1": 10.9, "mlp1": 7.8,  "knn1": 3.5,  "fus3": 25.7,  "fus5": 36.5,  "fus10": 51.3},
+    {"mode": "pca", "dsub": 8,  "eps": null, "mi": 49.0, "lda1": 94.4, "mlp1": 97.7, "knn1": 97.9, "fus3": 99.1,  "fus5": 99.7,  "fus10": 99.9},
+    {"mode": "pca", "dsub": 16, "eps": 4.0,  "mi": 50.4, "lda1": 1.3,  "mlp1": 1.3,  "knn1": 1.1,  "fus3": 1.9,   "fus5": 2.2,   "fus10": 2.5},
+    {"mode": "pca", "dsub": 16, "eps": 16.0, "mi": 50.5, "lda1": 4.8,  "mlp1": 3.0,  "knn1": 2.1,  "fus3": 10.4,  "fus5": 15.5,  "fus10": 24.3},
+    {"mode": "pca", "dsub": 16, "eps": 32.0, "mi": 50.3, "lda1": 12.6, "mlp1": 8.0,  "knn1": 4.3,  "fus3": 30.4,  "fus5": 43.3,  "fus10": 61.9},
+    {"mode": "pca", "dsub": 16, "eps": null, "mi": 51.0, "lda1": 98.7, "mlp1": 99.7, "knn1": 99.6, "fus3": 99.9,  "fus5": 100.0, "fus10": 100.0},
+    {"mode": "pca", "dsub": 32, "eps": 4.0,  "mi": 48.4, "lda1": 1.3,  "mlp1": 1.2,  "knn1": 0.9,  "fus3": 1.4,   "fus5": 1.4,   "fus10": 1.4},
+    {"mode": "pca", "dsub": 32, "eps": 16.0, "mi": 48.9, "lda1": 5.2,  "mlp1": 2.7,  "knn1": 1.9,  "fus3": 11.1,  "fus5": 15.1,  "fus10": 24.9},
+    {"mode": "pca", "dsub": 32, "eps": 32.0, "mi": 48.6, "lda1": 14.6, "mlp1": 8.3,  "knn1": 3.8,  "fus3": 34.4,  "fus5": 47.7,  "fus10": 65.9},
+    {"mode": "pca", "dsub": 32, "eps": null, "mi": 49.8, "lda1": 99.7, "mlp1": 99.8, "knn1": 99.9, "fus3": 100.0, "fus5": 100.0, "fus10": 100.0},
+    {"mode": "pls_task_aware", "dsub": 8,  "eps": 4.0,  "mi": 49.5, "lda1": 1.3,  "mlp1": 1.3,  "knn1": 1.0,  "fus3": 1.7,   "fus5": 2.0,   "fus10": 2.4},
+    {"mode": "pls_task_aware", "dsub": 8,  "eps": 16.0, "mi": 49.6, "lda1": 4.2,  "mlp1": 2.8,  "knn1": 1.9,  "fus3": 7.6,   "fus5": 11.0,  "fus10": 16.5},
+    {"mode": "pls_task_aware", "dsub": 8,  "eps": 32.0, "mi": 50.1, "lda1": 8.7,  "mlp1": 6.4,  "knn1": 3.8,  "fus3": 18.6,  "fus5": 27.6,  "fus10": 41.0},
+    {"mode": "pls_task_aware", "dsub": 8,  "eps": null, "mi": 67.3, "lda1": 89.4, "mlp1": 93.8, "knn1": 95.4, "fus3": 97.9,  "fus5": 98.9,  "fus10": 99.8},
+    {"mode": "pls_task_aware", "dsub": 16, "eps": 4.0,  "mi": 50.1, "lda1": 1.5,  "mlp1": 1.4,  "knn1": 1.0,  "fus3": 1.7,   "fus5": 2.3,   "fus10": 2.1},
+    {"mode": "pls_task_aware", "dsub": 16, "eps": 16.0, "mi": 50.2, "lda1": 4.5,  "mlp1": 2.8,  "knn1": 1.8,  "fus3": 10.1,  "fus5": 14.5,  "fus10": 22.7},
+    {"mode": "pls_task_aware", "dsub": 16, "eps": 32.0, "mi": 50.5, "lda1": 11.1, "mlp1": 7.9,  "knn1": 3.5,  "fus3": 26.8,  "fus5": 37.9,  "fus10": 54.6},
+    {"mode": "pls_task_aware", "dsub": 16, "eps": null, "mi": 64.1, "lda1": 98.2, "mlp1": 99.2, "knn1": 99.2, "fus3": 99.8,  "fus5": 100.0, "fus10": 100.0},
+    {"mode": "pls_task_aware", "dsub": 32, "eps": 4.0,  "mi": 48.6, "lda1": 1.1,  "mlp1": 1.2,  "knn1": 0.9,  "fus3": 1.3,   "fus5": 1.3,   "fus10": 1.1},
+    {"mode": "pls_task_aware", "dsub": 32, "eps": 16.0, "mi": 48.6, "lda1": 3.9,  "mlp1": 2.7,  "knn1": 1.7,  "fus3": 8.7,   "fus5": 12.5,  "fus10": 21.0},
+    {"mode": "pls_task_aware", "dsub": 32, "eps": 32.0, "mi": 48.6, "lda1": 12.4, "mlp1": 7.9,  "knn1": 3.4,  "fus3": 30.3,  "fus5": 42.9,  "fus10": 61.4},
+    {"mode": "pls_task_aware", "dsub": 32, "eps": null, "mi": 59.6, "lda1": 99.6, "mlp1": 99.8, "knn1": 99.9, "fus3": 100.0, "fus5": 100.0, "fus10": 100.0}
+  ]
+}

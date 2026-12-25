@@ -143,3 +143,23 @@ Shifting to central subject-level aggregation eliminates the noise collapse: at 
 | 32 | 50.4 ± 0.4% | 50.7 ± 0.6% | 51.3 ± 0.8% | 51.6 ± 0.5% | 51.9 ± 0.2% | 53.0 ± 0.3% |
 | 64 | 50.2 ± 1.0% | 50.7 ± 0.9% | 51.7 ± 1.1% | 53.4 ± 1.1% | 55.0 ± 1.3% | 56.6 ± 1.1% |
 | 128 | 50.9 ± 0.2% | 52.0 ± 0.4% | 53.6 ± 0.4% | 55.6 ± 0.5% | 57.1 ± 1.2% | 57.9 ± 0.9% |
+
+## Pilot 07 (P07): Task-Aware Orthonormal PLS vs. PCA + Full Attackers + Multi-K Resampled Fusion
+
+Evaluated with 3 seeds, `delta=1e-5`, three single-trial attackers (`LDA`, `MLP`, `1-NN`), and resampled multi-K fusion (`K in {3, 5, 10}`, 20 blocks/subject = 2,120 blocks). Raw results: `results/pilot_07_task_aware_and_attackers.json`.
+
+| Subspace | `d` | `eps` | MI (%) | LDA-1 (%) | MLP-1 (%) | 1-NN (%) | Fus-3 (%) | Fus-5 (%) | Fus-10 (%) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| PCA | 8 | 32 | 49.8 | 10.9 | 7.8 | 3.5 | 25.7 | 36.5 | 51.3 |
+| PCA | 8 | inf | 49.0 | 94.4 | 97.7 | 97.9 | 99.1 | 99.7 | 99.9 |
+| PLS (Task-Aware) | 8 | 16 | 49.6 | 4.2 | 2.8 | 1.9 | 7.6 | 11.0 | 16.5 |
+| PLS (Task-Aware) | 8 | 32 | 50.1 | 8.7 | 6.4 | 3.8 | 18.6 | 27.6 | 41.0 |
+| PLS (Task-Aware) | 8 | inf | **67.3** | 89.4 | 93.8 | 95.4 | 97.9 | 98.9 | 99.8 |
+| PLS (Task-Aware) | 16 | 32 | 50.5 | 11.1 | 7.9 | 3.5 | 26.8 | 37.9 | 54.6 |
+| PLS (Task-Aware) | 16 | inf | **64.1** | 98.2 | 99.2 | 99.2 | 99.8 | 100.0 | 100.0 |
+
+### Roadmap Status
+- [x] P01–P05: Deterministic baselines, full-dim & PCA-subspace per-trial DP
+- [x] P06: Local Block-Avg DP vs. Central Subject-Level DP-GD
+- [x] P07: Task-Aware Orthonormal PLS vs. PCA + Full Attackers + Resampled Multi-K Fusion
+- [ ] P08: Filter-Bank Tangent-Space DP (in progress)

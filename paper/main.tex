@@ -104,6 +104,12 @@ To test whether aggregating across trials or subjects opens a viable operating w
 
 \input{../tables/table4_p06_subject_dp.tex}
 
+
+\subsection{Task-Aware Subspace Projection and Multi-$K$ Resampled Fusion}
+To test whether unsupervised PCA was responsible for the per-trial DP failure, we replaced PCA with a supervised QR-orthonormalized Partial Least Squares (PLS) basis ($U^\top U = I$, preserving $\Delta_1 \le 2R$) and evaluated three single-trial attackers (LDA, MLP, 1-NN) alongside resampled multi-$K$ fusion ($K \in \{3, 5, 10\}$, 20 blocks/subject = 2,120 blocks; Table~\ref{tab:p07_task_aware}). Without noise ($\varepsilon=\infty$), task-aware PLS at $d_{\mathrm{sub}}=8$ boosts MI accuracy to $67.3\%$ (vs.\ $49.0\%$ for PCA), while retaining $89.4$--$95.4\%$ single-trial re-identification across LDA/MLP/1-NN. Under isotropic per-trial DP, however, MI still collapses to chance ($49.5$--$50.5\%$) for all $\varepsilon \le 32$, whereas resampled 10-trial fusion rises monotonically with $K$ to $41.0\%$ ($d_{\mathrm{sub}}=8$) and $54.6\%$ ($d_{\mathrm{sub}}=16$) at $\varepsilon=32$.
+
+\input{../tables/table5_p07_task_aware.tex}
+
 \section{Discussion}
 Our results clarify a structural mismatch between per-trial local DP and high-density MI EEG. First, while total isotropic noise norm grows as $\sigma\sqrt{d}$, noise variance along any single linear direction is $\sigma^2 = (2R/\mu)^2$ regardless of $d$; consequently, compressing $d$ via unsupervised PCA does not resolve the bottleneck when $\sigma$ remains large relative to class separation and high-dimensional classifier estimation degrades under noise. Second, even when single-trial identity is suppressed to near-chance levels, an attacker who observes $K$ trials from the same session gains a $\sqrt{K}$ reduction in noise norm (Theorem~\ref{thm:tradeoff}), whereas real-time MI decoding must act on individual trials. Consequently, defending individual EEG epochs with local DP cannot simultaneously protect against multi-trial fusion and retain practical BCI accuracy. Future privacy-preserving BCI pipelines should therefore shift the release unit from individual trials to central or federated subject-level aggregates (e.g., DP-SGD over population-level models or privatized session summaries), where sensitivity scales inversely with cohort size rather than trial count.
 
