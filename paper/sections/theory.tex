@@ -45,10 +45,10 @@ Under any single-trial local $\mu$-GDP mechanism with replace-one-trial adjacenc
 \[
   \mathrm{Acc}_{\mathrm{MI}} \le \Phi\!\left(\frac{\mu}{2}\right).
 \]
-At $\delta = 10^{-5}$, this imposes an information-theoretic ceiling of $55.1\%$ ($\varepsilon=1$), $59.9\%$ ($\varepsilon=2$), $68.2\%$ ($\varepsilon=4$), and $80.2\%$ ($\varepsilon=8$), independent of the feature geometry or classifier architecture.
+At $\delta = 10^{-5}$, this imposes an information-theoretic ceiling of $55.3\%$ ($\varepsilon=1$), $59.9\%$ ($\varepsilon=2$), $67.8\%$ ($\varepsilon=4$), and $79.8\%$ ($\varepsilon=8$), independent of the feature geometry or classifier architecture.
 \end{corollary}
 \begin{proof}
-For balanced classes ($\pi_0 = \pi_1 = 1/2$), the minimum Bayes error over all decision rules on a single $\mu$-GDP release is achieved at equal Type~I and Type~II error $\alpha = \beta$ satisfying $\alpha \ge \Phi(\Phi^{-1}(1-\alpha)-\mu)$, which yields $\Phi^{-1}(1-\alpha) \le \mu/2$ and hence $\mathrm{Acc}_{\mathrm{MI}} = 1 - \alpha \le \Phi(\mu/2)$.
+For balanced classes ($\pi_0 = \pi_1 = 1/2$), the minimum Bayes error over all decision rules on a single $\mu$-GDP release is achieved at equal Type~I and Type~II error $\alpha = \beta$ satisfying $\alpha \ge \Phi(\Phi^{-1}(1-\alpha)-\mu)$, which yields $\Phi^{-1}(1-\alpha) \le \mu/2$ and hence $\mathrm{Acc}_{\mathrm{MI}} = 1 - \alpha \le \Phi(\mu/2)$. By convexity of the trade-off function $T$~\cite{dong2022gaussian}, the same upper bound extends from any pair of fixed inputs to arbitrary class-conditional mixtures.
 \end{proof}
 
 \begin{theorem}[1D Projected Privacy--Utility Trade-Off Under Isotropic Per-Trial DP]
