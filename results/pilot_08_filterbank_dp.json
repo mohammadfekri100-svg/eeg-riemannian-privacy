@@ -1,0 +1,24 @@
+{
+  "status": "completed",
+  "meta": {
+    "n_subjects": 106,
+    "n_trials": 4748,
+    "bands_hz": [[4, 8], [8, 13], [13, 20], [20, 30]],
+    "delta": 1e-5,
+    "seeds": [42, 123, 456],
+    "fusion_blocks_per_subject": 20,
+    "split": "stratified_2_3_train_1_3_test"
+  },
+  "rows": [
+    {"d_per_band": 8,  "d_total": 32, "eps": 4.0,  "mi_mean": 48.5, "mi_sd": 2.3, "fb_id1": 1.1,  "fb_fus5": 1.1,   "fb_fus10": 0.9},
+    {"d_per_band": 8,  "d_total": 32, "eps": 16.0, "mi_mean": 48.5, "mi_sd": 2.4, "fb_id1": 3.6,  "fb_fus5": 8.7,   "fb_fus10": 14.5},
+    {"d_per_band": 8,  "d_total": 32, "eps": 32.0, "mi_mean": 48.2, "mi_sd": 2.2, "fb_id1": 9.4,  "fb_fus5": 32.6,  "fb_fus10": 48.6},
+    {"d_per_band": 8,  "d_total": 32, "eps": 64.0, "mi_mean": 48.4, "mi_sd": 2.1, "fb_id1": 25.8, "fb_fus5": 65.6,  "fb_fus10": 76.9},
+    {"d_per_band": 8,  "d_total": 32, "eps": null, "mi_mean": 56.2, "mi_sd": 0.0, "fb_id1": 99.1, "fb_fus5": 100.0, "fb_fus10": 100.0},
+    {"d_per_band": 16, "d_total": 64, "eps": 4.0,  "mi_mean": 49.3, "mi_sd": 0.9, "fb_id1": 1.1,  "fb_fus5": 1.6,   "fb_fus10": 2.0},
+    {"d_per_band": 16, "d_total": 64, "eps": 16.0, "mi_mean": 49.3, "mi_sd": 0.8, "fb_id1": 3.3,  "fb_fus5": 9.8,   "fb_fus10": 15.4},
+    {"d_per_band": 16, "d_total": 64, "eps": 32.0, "mi_mean": 49.9, "mi_sd": 0.6, "fb_id1": 9.3,  "fb_fus5": 32.0,  "fb_fus10": 46.9},
+    {"d_per_band": 16, "d_total": 64, "eps": 64.0, "mi_mean": 50.0, "mi_sd": 0.3, "fb_id1": 27.5, "fb_fus5": 67.7,  "fb_fus10": 78.5},
+    {"d_per_band": 16, "d_total": 64, "eps": null, "mi_mean": 59.6, "mi_sd": 0.0, "fb_id1": 98.9, "fb_fus5": 100.0, "fb_fus10": 100.0}
+  ]
+}

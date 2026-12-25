@@ -162,4 +162,18 @@ Evaluated with 3 seeds, `delta=1e-5`, three single-trial attackers (`LDA`, `MLP`
 - [x] P01–P05: Deterministic baselines, full-dim & PCA-subspace per-trial DP
 - [x] P06: Local Block-Avg DP vs. Central Subject-Level DP-GD
 - [x] P07: Task-Aware Orthonormal PLS vs. PCA + Full Attackers + Resampled Multi-K Fusion
-- [ ] P08: Filter-Bank Tangent-Space DP (in progress)
+- [x] P08: Filter-Bank Tangent-Space DP (4 bands: 4–8, 8–13, 13–20, 20–30 Hz)
+- [ ] P09: Global-Reference Alignment (zero subject EA leakage) + SVM-RBF
+
+## Pilot 08 (P08): Filter-Bank Tangent-Space DP (4 Bands)
+
+Evaluated across 4 sub-bands (`4–8`, `8–13`, `13–20`, `20–30 Hz`), 3 seeds, `delta=1e-5`, and resampled fusion (20 blocks/subject). Raw results: `results/pilot_08_filterbank_dp.json`.
+
+| `d_total` | `eps` | MI (%) | FB-ID1 (%) | FB-Fus5 (%) | FB-Fus10 (%) |
+| :---: | :---: | :---: | :---: | :---: | :---: |
+| 32 (8/band) | 32 | 48.2 ± 2.2 | 9.4 | 32.6 | 48.6 |
+| 32 (8/band) | 64 | 48.4 ± 2.1 | 25.8 | 65.6 | 76.9 |
+| 32 (8/band) | inf | 56.2 ± 0.0 | 99.1 | 100.0 | 100.0 |
+| 64 (16/band) | 32 | 49.9 ± 0.6 | 9.3 | 32.0 | 46.9 |
+| 64 (16/band) | 64 | 50.0 ± 0.3 | 27.5 | 67.7 | 78.5 |
+| 64 (16/band) | inf | 59.6 ± 0.0 | 98.9 | 100.0 | 100.0 |

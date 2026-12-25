@@ -1,0 +1,21 @@
+\begin{table*}[t]
+\centering
+\footnotesize
+\caption{Four-Band Filter-Bank Tangent-Space DP ($4$--$8$, $8$--$13$, $13$--$20$, $20$--$30\,\mathrm{Hz}$; 3 seeds, $\delta=10^{-5}$, resampled fusion with 20 blocks/subject). Even at $\varepsilon=64$, MI remains at chance ($48.4$--$50.0\%$) while Filter-Bank 10-trial fusion reaches $76.9$--$78.5\%$.}
+\label{tab:p08_filterbank_dp}
+\begin{tabular}{cccccc}
+\toprule
+$d_{\mathrm{total}}$ ($d$/band) & $\varepsilon$ & MI (\%) & FB-ID1 (\%) & FB-Fus5 (\%) & FB-Fus10 (\%) \\
+\midrule
+32 (8/band) & 16 & $48.5\pm 2.4$ & 3.6 & 8.7 & 14.5 \\
+32 (8/band) & 32 & $48.2\pm 2.2$ & 9.4 & 32.6 & 48.6 \\
+32 (8/band) & 64 & $48.4\pm 2.1$ & 25.8 & 65.6 & 76.9 \\
+32 (8/band) & $\infty$ & $56.2\pm 0.0$ & 99.1 & 100.0 & 100.0 \\
+\midrule
+64 (16/band) & 16 & $49.3\pm 0.8$ & 3.3 & 9.8 & 15.4 \\
+64 (16/band) & 32 & $49.9\pm 0.6$ & 9.3 & 32.0 & 46.9 \\
+64 (16/band) & 64 & $50.0\pm 0.3$ & 27.5 & 67.7 & 78.5 \\
+64 (16/band) & $\infty$ & $59.6\pm 0.0$ & 98.9 & 100.0 & 100.0 \\
+\bottomrule
+\end{tabular}
+\end{table*}
