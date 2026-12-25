@@ -190,3 +190,19 @@ Evaluated across separate recording sessions (`0train -> 1test`, 9 subjects, 22 
 | 16 | inf | 78.1 ± 0.0 | 25.9 | 37.3 | 37.8 | 50.7 |
 | 253 | 32 | 54.4 ± 0.5 | 11.7 | 49.5 | 11.4 | 13.6 |
 | 253 | inf | 76.5 ± 0.0 | 34.4 | 34.3 | 52.1 | 63.5 |
+
+## Pilot 11 (P11): End-to-End Subject-Level DP-SGD with GroupNorm EEGNet
+
+Strictly **End-to-End Subject-Level DP** (per-trial standardization only; no EA, no PCA, GroupNorm instead of BatchNorm; 5-fold subject-disjoint CV, `delta=1e-5`, 35 full-batch subject-level steps). Raw results: `results/pilot_11_eegnet_subject_dpsgd.json`.
+
+| Subject-Level `eps` | Cross-Subject MI Accuracy (%) |
+| :---: | :---: |
+| 2.0 | **68.2 ± 4.1** |
+| 4.0 | **75.3 ± 3.1** |
+| 8.0 | **77.4 ± 1.9** |
+| 16.0 | **79.2 ± 0.9** |
+| inf (No DP) | 82.1 ± 1.1 |
+
+## Pilot 12 (P12): Task-Preserving Anisotropic Identity-Subspace Noise (`TP-ANP`)
+
+Injecting anisotropic noise strictly orthogonal to the training MI direction (`d=128`) still fails to preserve MI (`50.2–51.5%`) once noise is strong enough to suppress 10-trial fusion (`Fus10 = 1.6–7.0%`). Raw results: `results/pilot_12_anisotropic_solution.json`.

@@ -1,0 +1,17 @@
+\begin{table}[t]
+\centering
+\footnotesize
+\caption{End-to-End Subject-Level DP-SGD with GroupNorm EEGNet on PhysioNet EEGMMIDB (5-fold subject-disjoint CV, $N=106$, $\delta=10^{-5}$, zero non-DP EA/PCA).}
+\label{tab:p11_eegnet_dp}
+\begin{tabular}{lc}
+\toprule
+Subject-Level Budget ($\varepsilon$) & Cross-Subject MI Accuracy (\%) \\
+\midrule
+$\varepsilon = 2$ & $68.2 \pm 4.1$ \\
+$\varepsilon = 4$ & $75.3 \pm 3.1$ \\
+$\varepsilon = 8$ & $77.4 \pm 1.9$ \\
+$\varepsilon = 16$ & $79.2 \pm 0.9$ \\
+$\varepsilon = \infty$ (No DP) & $82.1 \pm 1.1$ \\
+\bottomrule
+\end{tabular}
+\end{table}

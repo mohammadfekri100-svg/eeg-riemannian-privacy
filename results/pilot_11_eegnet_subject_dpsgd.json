@@ -1,0 +1,20 @@
+{
+  "status": "completed",
+  "meta": {
+    "model": "EEGNet-8,2 (GroupNorm, no BatchNorm)",
+    "preprocessing": "per-trial channel standardization only (no EA, no PCA -> End-to-End Subject-Level DP)",
+    "n_subjects": 106,
+    "n_trials": 4748,
+    "cv": "5-fold subject-disjoint",
+    "steps": 35,
+    "clip": 1.0,
+    "delta": 1e-5
+  },
+  "rows": [
+    {"eps_subject": 2.0,  "mi_mean": 68.2, "mi_sd": 4.1},
+    {"eps_subject": 4.0,  "mi_mean": 75.3, "mi_sd": 3.1},
+    {"eps_subject": 8.0,  "mi_mean": 77.4, "mi_sd": 1.9},
+    {"eps_subject": 16.0, "mi_mean": 79.2, "mi_sd": 0.9},
+    {"eps_subject": null, "mi_mean": 82.1, "mi_sd": 1.1}
+  ]
+}
