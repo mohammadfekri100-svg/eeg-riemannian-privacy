@@ -177,3 +177,16 @@ Evaluated across 4 sub-bands (`4–8`, `8–13`, `13–20`, `20–30 Hz`), 3 see
 | 64 (16/band) | 32 | 49.9 ± 0.6 | 9.3 | 32.0 | 46.9 |
 | 64 (16/band) | 64 | 50.0 ± 0.3 | 27.5 | 67.7 | 78.5 |
 | 64 (16/band) | inf | 59.6 ± 0.0 | 98.9 | 100.0 | 100.0 |
+
+## Pilot 10 (P10): Cross-Session Evaluation on BCI Competition IV-2a (`BNCI2014_001`)
+
+Evaluated across separate recording sessions (`0train -> 1test`, 9 subjects, 22 channels, `d=253`, ID chance `11.1%`, 3 seeds, `delta=1e-5`), reporting both closed-set ID and verification EER. Raw results: `results/pilot_10_bci2a_cross_session.json`.
+
+| `d_sub` | `eps` | MI (%) | ID-1 (%) | EER (%) | Fus-5 (%) | Fus-10 (%) |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| 16 | 4 | 52.4 ± 0.2 | 11.7 | 49.8 | 13.3 | 11.7 |
+| 16 | 16 | 59.1 ± 1.3 | 13.8 | 47.5 | 15.4 | 18.3 |
+| 16 | 32 | 64.4 ± 1.4 | 16.0 | 45.1 | 19.5 | 24.6 |
+| 16 | inf | 78.1 ± 0.0 | 25.9 | 37.3 | 37.8 | 50.7 |
+| 253 | 32 | 54.4 ± 0.5 | 11.7 | 49.5 | 11.4 | 13.6 |
+| 253 | inf | 76.5 ± 0.0 | 34.4 | 34.3 | 52.1 | 63.5 |
