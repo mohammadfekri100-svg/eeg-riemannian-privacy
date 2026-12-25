@@ -206,3 +206,15 @@ Strictly **End-to-End Subject-Level DP** (per-trial standardization only; no EA,
 ## Pilot 12 (P12): Task-Preserving Anisotropic Identity-Subspace Noise (`TP-ANP`)
 
 Injecting anisotropic noise strictly orthogonal to the training MI direction (`d=128`) still fails to preserve MI (`50.2–51.5%`) once noise is strong enough to suppress 10-trial fusion (`Fus10 = 1.6–7.0%`). Raw results: `results/pilot_12_anisotropic_solution.json`.
+
+## Research Line & Companion Audit Paper (BSPC)
+
+This repository is the theoretical and methodological follow-up to our empirical privacy audit:
+
+- **Companion Paper (Part I — Audit):** *Auditing EEG Brainprint Privacy Defenses: Multi-Seed Evaluation, Covariance Geometry, and Adaptive Attackers* (submitted to *Biomedical Signal Processing and Control (BSPC)*, Dec 23, 2026; preliminary conference version at ICB14).
+- **Repository (Submission Tag):** [eg-brainprint-privacy-audit (`v1.0-bspc-submission`)](https://github.com/mohammadfekri100-svg/eg-brainprint-privacy-audit/tree/v1.0-bspc-submission)
+- **Mendeley Data DOI (Reserved):** `10.17632/dyn76zgvmh.1`
+
+### Relationship Between the Two Works
+- **Part I (`eg-brainprint-privacy-audit`)** intentionally focuses strictly on *auditing* existing EEG brainprint privacy defenses across PhysioNet EEGMMIDB ($N=106$) and cross-session Lee2019_MI ($N=54$), demonstrating via Log-Euclidean covariance diagnostics, matched-nMSE/scalar noise controls, adaptive filter-bank attackers (`FB-Cov-LDA`, $K=10$ fusion), and 27 $(\lambda, \mu)$ ablations that neural-only evaluations overestimate privacy and second-order covariance leakage persists.
+- **Part II (`eeg-riemannian-privacy`, this repo)** builds directly on those baselines and the `v1.0-bspc-submission` audit to establish formal information-theoretic local-DP ceilings ($\mathrm{Acc}_{\mathrm{MI}} \le \Phi(\mu/2)$), evaluate Riemannian/SPD tangent-space DP mechanisms (including cross-session BCI-IV 2a and filter-bank/anisotropic attacks), and demonstrate an end-to-end subject-level DP-SGD solution with GroupNorm EEGNet.
