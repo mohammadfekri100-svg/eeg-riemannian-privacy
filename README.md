@@ -163,7 +163,7 @@ Evaluated with 3 seeds, `delta=1e-5`, three single-trial attackers (`LDA`, `MLP`
 - [x] P06: Local Block-Avg DP vs. Central Subject-Level DP-GD
 - [x] P07: Task-Aware Orthonormal PLS vs. PCA + Full Attackers + Resampled Multi-K Fusion
 - [x] P08: Filter-Bank Tangent-Space DP (4 bands: 4–8, 8–13, 13–20, 20–30 Hz)
-- [ ] P09: Global-Reference Alignment (zero subject EA leakage) + SVM-RBF
+- [x] P09: Global-Reference Alignment (zero subject EA leakage) + SVM-RBF
 
 ## Pilot 08 (P08): Filter-Bank Tangent-Space DP (4 Bands)
 

@@ -25,9 +25,11 @@ By symmetry of $A = \log P_1 - \log P_2$, $\|A\|_F^2 = \sum_i A_{ii}^2 + 2\sum_{
 Conditioned on fixed $(W_{\mathrm{EA}}, U, R)$ (i.e., \emph{Conditional Feature-Level DP}), releasing $\hat{z}_k = \tilde{z}_k + w_k$ with independent $w_k \sim \mathcal{N}(0, \sigma^2 I_{d_{\mathrm{sub}}})$ satisfies:
 \begin{enumerate}
   \item \emph{Single-trial DP:} $\mu_1$-GDP with conservative bound $\mu_{\mathrm{bound}} = 2R/\sigma \ge \Delta_1/\sigma$, which converts tightly to $(\varepsilon, \delta)$-DP iff
-  \[
-    \delta(\varepsilon, \mu_{\mathrm{bound}}) \triangleq \Phi\!\left(-\frac{\varepsilon}{\mu_{\mathrm{bound}}} + \frac{\mu_{\mathrm{bound}}}{2}\right) - e^\varepsilon \Phi\!\left(-\frac{\varepsilon}{\mu_{\mathrm{bound}}} - \frac{\mu_{\mathrm{bound}}}{2}\right) \le \delta.
-  \]
+  \begin{align*}
+    \delta(\varepsilon, \mu_{\mathrm{bound}}) \triangleq{}
+    &\Phi\!\left(-\frac{\varepsilon}{\mu_{\mathrm{bound}}} + \frac{\mu_{\mathrm{bound}}}{2}\right) \\
+    &- e^\varepsilon \Phi\!\left(-\frac{\varepsilon}{\mu_{\mathrm{bound}}} - \frac{\mu_{\mathrm{bound}}}{2}\right) \le \delta.
+  \end{align*}
   \item \emph{$K$-trial group privacy:} Releasing $K$ independent trials from one subject satisfies $\mu_K$-GDP with $\mu_K = \sqrt{K}\,\mu_{\mathrm{bound}}$ under simultaneous $K$-trial replacement.
   \item \emph{Post-processing immunity:} Any adaptive single-trial attacker operating solely on $\hat{z}_k$ inherits the single-trial guarantee ($\mu_{\mathrm{bound}}$), whereas any $K$-trial fusion attacker operating on $(\hat{z}_1, \dots, \hat{z}_K)$ inherits the degraded $K$-trial group-privacy guarantee ($\mu_K = \sqrt{K}\,\mu_{\mathrm{bound}}$).
 \end{enumerate}

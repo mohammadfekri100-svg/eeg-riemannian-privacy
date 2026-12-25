@@ -1,0 +1,20 @@
+{
+  "status": "completed",
+  "meta": {
+    "n_subjects": 106,
+    "n_trials": 4748,
+    "alignment": "global_train_only",
+    "delta": 1e-5,
+    "seeds": [42, 123, 456]
+  },
+  "rows": [
+    {"dsub": 16, "eps": 4.0,  "mi_lda": 50.3, "mi_svm": 49.2, "id_lda1": 1.3},
+    {"dsub": 16, "eps": 16.0, "mi_lda": 50.4, "mi_svm": 49.7, "id_lda1": 4.7},
+    {"dsub": 16, "eps": 32.0, "mi_lda": 50.3, "mi_svm": 49.5, "id_lda1": 12.6},
+    {"dsub": 16, "eps": null, "mi_lda": 50.7, "mi_svm": 45.5, "id_lda1": 98.7},
+    {"dsub": 64, "eps": 4.0,  "mi_lda": 49.1, "mi_svm": 48.7, "id_lda1": 1.2},
+    {"dsub": 64, "eps": 16.0, "mi_lda": 48.7, "mi_svm": 49.2, "id_lda1": 4.2},
+    {"dsub": 64, "eps": 32.0, "mi_lda": 49.0, "mi_svm": 49.1, "id_lda1": 12.7},
+    {"dsub": 64, "eps": null, "mi_lda": 53.1, "mi_svm": 47.9, "id_lda1": 100.0}
+  ]
+}
